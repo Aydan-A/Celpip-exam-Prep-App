@@ -1770,4 +1770,513 @@ Admittedly, a heritage centre would preserve the town's history and Indigenous c
 
 For these reasons, an eco-resort would bring greater economic benefits to our town.`,
   },
+
+
+  // ---------- Community & Services ----------
+  'ws-010': {
+    choice: 1,
+    text: `I would encourage the charity to organize a community fun run (Option B) rather than a formal gala.
+
+The most persuasive argument is the sheer breadth of participation. A gala caters to a handful of wealthy donors, whereas a fun run welcomes families, students, seniors walking the shorter route and entire sports clubs. When hundreds of runners each collect pledges from friends and colleagues, those modest contributions quickly add up to a sum that can rival, or even surpass, a single glamorous evening.
+
+Equally valuable is the awareness such an event generates. Participants wear the charity's T-shirts, share photos online and explain the cause to everyone who sponsors them, so its message reaches thousands of people who had never heard of it. Many of these newcomers go on to become regular donors or volunteers.
+
+Granted, a gala might secure a few large cheques. Yet venues, catering and entertainment can swallow a considerable share of the proceeds, while a fun run requires little more than a route, permits and enthusiastic volunteers.
+
+All things considered, a fun run would raise funds and, just as importantly, build lasting grassroots support.`,
+  },
+  'ws-013': {
+    choice: 0,
+    text: `In my view, the library should invest in a digital media centre (Option A).
+
+First and foremost, such a centre would bridge the digital divide. A surprising number of residents, notably low-income families, seniors and recent newcomers, lack a reliable computer or internet connection at home, yet virtually everything now happens online, from job applications to government forms and school assignments. By providing these tools free of charge, the library would remain indispensable to those who need it most.
+
+Moreover, digital resources would vastly expand what the library can offer. E-books and online databases give patrons access to thousands of titles that would never fit on its shelves, and they can be borrowed at any hour without a trip to the building. In effect, the library could serve far more people on the same budget.
+
+I fully appreciate that avid readers cherish the experience of browsing physical books. However, our library already holds a substantial collection, whereas its technology is scarce and badly outdated.
+
+For these reasons, a digital media centre represents the most pressing and worthwhile upgrade.`,
+  },
+  'ws-034': {
+    choice: 1,
+    text: `Of the two concepts, I would wholeheartedly support a green park with trees, gardens and walking paths (Option B).
+
+The decisive factor is residents' well-being. City life is fast-paced and stressful, and a growing body of research links time spent in nature with lower stress, better mood and more physical activity. A park would offer a genuine refuge where people could stroll, read or simply unwind, something a paved plaza can scarcely replicate.
+
+Furthermore, a park would deliver tangible environmental benefits. Mature trees shade pedestrians, cool the surrounding streets during increasingly frequent heatwaves, absorb stormwater and filter pollutants from the air. A plaza dominated by stone and concrete, by contrast, tends to trap heat and offers little shelter on a scorching afternoon.
+
+To be fair, a modern plaza would be well suited to festivals and performances. Nevertheless, a thoughtfully designed park could incorporate an open lawn or a modest stage, so it could host concerts and community events without sacrificing its tranquil character.
+
+On balance, a green park would provide the greater long-term value for both residents and the environment.`,
+  },
+  'ws-050': {
+    choice: 0,
+    text: `I would recommend partnering with local charities to offer a range of volunteer opportunities (Option A).
+
+The principal advantage is choice. Employees differ enormously in their interests, skills and availability: one colleague might relish tutoring children, while another would rather walk dogs at an animal shelter or sort donations at a food bank. When people can devote their time to causes they genuinely care about, their commitment deepens, and many continue volunteering long after their first shift.
+
+What is more, ongoing partnerships would provide charities with steady, year-round support. Food banks and shelters need help every week, not merely on two designated days. A reliable stream of volunteers would be far more valuable to them than large crowds that appear twice a year and then vanish.
+
+Admittedly, company-wide events foster camaraderie and create memorable shared experiences. Even so, the company could organize a single flagship event annually while leaving employees free to volunteer individually the rest of the time.
+
+Ultimately, a flexible partnership model would serve both our employees and the community far more effectively.`,
+  },
+  'ws-054': {
+    choice: 1,
+    text: `In my opinion, the company would benefit far more from sponsoring local community events (Option B).
+
+To begin with, local sponsorship builds genuine trust. When residents see our logo on their children's soccer jerseys, at the neighbourhood festival or on a charity run banner, they come to regard the company as a committed member of the community rather than a faceless brand. Such goodwill tends to translate into lasting customer loyalty.
+
+Secondly, community sponsorship offers considerably better value for money. Sponsoring a major sports team can cost millions, and our name would be just one logo among dozens competing for attention. The same budget could underwrite many local events, each giving the company a prominent presence and direct contact with potential customers.
+
+It is true that a professional team would generate extensive media coverage. However, much of that audience lives far beyond our home market, and fleeting television exposure seldom converts into actual sales.
+
+For these reasons, investing in local events would raise our visibility precisely where it matters most, while making a meaningful contribution to the community.`,
+  },
+  'ws-057': {
+    choice: 0,
+    text: `I would urge the library board to create a makerspace (Option A).
+
+The most compelling reason is that a makerspace would offer something genuinely new. Most libraries already provide computers, e-books and online databases, so a digital media centre would largely duplicate existing services. A makerspace equipped with 3D printers, sewing machines, electronics kits and hand tools, by contrast, would give residents access to equipment that very few households own.
+
+Furthermore, hands-on learning appeals to every generation. Children could build simple robots, teenagers could design and print their own inventions, and retirees could learn to repair household items or pick up a new craft. This kind of active, collaborative learning complements the library's traditional mission and would attract people who rarely, if ever, set foot in it.
+
+Some board members may argue that digital resources are more essential. Nevertheless, these could be strengthened gradually by upgrading the existing computers, which would cost far less than building a dedicated centre.
+
+In short, a makerspace would breathe new life into the library and broaden its appeal considerably.`,
+  },
+  'ws-064': {
+    choice: 0,
+    text: `I would favour a modern facility with a gym, swimming pool and meeting rooms (Option A).
+
+The foremost reason is versatility. A centre that serves residents "of all ages and backgrounds" must offer a genuinely diverse program, and a modern facility could do exactly that: swimming lessons for toddlers, fitness classes for working adults, aquafit for seniors and meeting rooms for clubs, tutoring groups and cultural associations. A single hall, however large, could accommodate only a fraction of these activities.
+
+In addition, recreational facilities would make a lasting contribution to public health. Given our long, harsh winters, an indoor pool and gym would allow residents to stay active year-round, and affordable public access would put fitness within reach of families who cannot afford private clubs.
+
+Granted, a traditional hall is ideal for large celebrations and community gatherings. However, the meeting rooms could be designed with movable partitions, opening up into a spacious venue whenever a big event is planned.
+
+Overall, a modern facility would serve the widest cross-section of residents and deliver the greatest value for public money.`,
+  },
+  'ws-067': {
+    choice: 1,
+    text: `In my view, the city should invest in community watch programs and safety education (Option B).
+
+The fundamental reason is that safe neighbourhoods are built on strong relationships. When neighbours know one another, keep an eye on each other's homes and report suspicious activity promptly, would-be offenders find it far harder to operate unnoticed. Community watch programs foster exactly this kind of vigilance and shared responsibility.
+
+Moreover, education tackles the root causes of crime rather than merely its symptoms. Teaching residents how to secure their homes, recognize scams and stay safe in public reduces opportunities for crime, while programs for young people can steer them away from risky behaviour before problems arise. Prevention of this kind is far more cost-effective than responding after the damage is done.
+
+Admittedly, additional police patrols would provide a visible deterrent. Yet they are expensive to sustain, and in some neighbourhoods a heavy police presence can breed tension rather than trust. Residents working hand in hand with officers would achieve far more.
+
+For these reasons, community-based initiatives offer the most durable path to safer streets.`,
+  },
+  'ws-083': {
+    choice: 0,
+    text: `I firmly believe the campaign should focus on road safety and reducing traffic accidents (Option A).
+
+The most compelling argument is the scale of the danger. In most Canadian cities, traffic collisions injure and kill far more people each year than violent crime does. Speeding, distracted driving and impaired driving put pedestrians, cyclists and motorists at risk every single day, so tackling them would protect the greatest number of residents.
+
+Furthermore, road safety measures deliver concrete, measurable results. Raised crosswalks, reduced speed limits around schools, clearer signage and better-lit intersections have repeatedly been shown to cut accident rates. Combined with campaigns highlighting the dangers of texting behind the wheel, such improvements could save lives within a matter of months.
+
+Granted, residents naturally want to feel secure in their neighbourhoods, and crime prevention deserves attention. Nevertheless, community policing programs already operate in many districts, whereas road safety tends to be overlooked despite its devastating toll.
+
+Consequently, a road safety campaign would make the most significant and immediate contribution to public safety.`,
+  },
+  'ws-087': {
+    choice: 0,
+    text: `In my opinion, the company should direct its philanthropy towards education and literacy programs (Option A).
+
+The principal reason is that education produces change that endures for generations. When children learn to read fluently and adults strengthen their literacy skills, they gain access to better jobs, higher incomes and greater self-confidence. These benefits ripple outward to their families and communities, making literacy one of the most powerful investments any organization can make.
+
+Moreover, literacy underpins good health. People who read well are better equipped to understand medical advice, follow dosage instructions and make informed decisions about their well-being. Supporting education therefore advances public health indirectly, while also addressing countless other social challenges.
+
+To be fair, healthcare and disease prevention are undeniably vital causes. However, medical research demands enormous sums, and a single company's contribution may barely register. A local literacy initiative, by contrast, would allow the company to make a visible, measurable difference in its own community.
+
+For these reasons, education and literacy represent the most meaningful focus for the company's giving.`,
+  },
+  'ws-154': {
+    choice: 1,
+    text: `If the pool must reduce its hours, I would strongly prefer that it stay open in the evening (Option B).
+
+The decisive consideration is how many residents each option would serve. Families with young children, high school and college students, and most working adults can only swim once school or work is over. Early-morning hours, by contrast, would suit a comparatively small group of dedicated swimmers who exercise before their commute.
+
+Furthermore, a public pool plays a vital role in children's safety. In a country with countless lakes and rivers, swimming lessons are not a luxury but an essential life skill, and evening hours are the only realistic time for families to enrol their children. The pool would also give teenagers a healthy, affordable place to spend their evenings.
+
+I sympathize with the morning swimmers who would lose their routine. Still, many of them could swim on weekends or adjust their schedules, whereas schoolchildren simply cannot attend at six in the morning.
+
+All things considered, evening hours would allow the pool to serve the largest number of residents.`,
+  },
+  'ws-155': {
+    choice: 0,
+    text: `In my view, the food bank should place donation bins in supermarkets (Option A).
+
+The greatest advantage of this approach is convenience. Shoppers are already standing in front of shelves full of food, so adding a can of soup or a box of pasta to their cart and dropping it into a bin on the way out requires virtually no effort. Because people shop every week, donations would flow in steadily throughout the year rather than once a month.
+
+Furthermore, bins are far less demanding on the food bank's limited resources. A monthly door-to-door collection would require dozens of volunteers, vehicles and fuel to cover the entire city, and it might falter whenever volunteers are scarce or the weather turns severe. Bins, on the other hand, need only to be emptied regularly by a small team.
+
+Admittedly, home collection would reach residents who seldom visit supermarkets, such as seniors with limited mobility. These donors could nevertheless arrange an occasional pickup by phone.
+
+For these reasons, supermarket bins offer the most efficient and sustainable way to increase donations.`,
+  },
+  'ws-157': {
+    choice: 0,
+    text: `I would encourage the city to install warm yellow lighting (Option A).
+
+My primary reason is visual comfort. Cool white light tends to be harsh, and its glare can actually make it harder for drivers and pedestrians, particularly older people, to see clearly at night. Warm lighting creates a softer, more inviting atmosphere that makes evening walks more pleasant and reduces eye strain.
+
+Furthermore, warm light is better for both people and wildlife. Bright, bluish light shining through bedroom windows can disrupt residents' sleep by interfering with the body's natural rhythms, and it disorients birds, insects and other nocturnal creatures to a far greater extent. Tellingly, several cities that initially installed cool white LEDs later replaced them after a wave of complaints.
+
+Granted, cool white lighting is brighter, which can make some residents feel safer. However, modern warm LEDs still provide ample illumination, especially when fixtures are well placed and properly spaced.
+
+In conclusion, warm yellow lighting would keep our streets safe while making them healthier and more pleasant for everyone.`,
+  },
+  'ws-158': {
+    choice: 0,
+    text: `For the renovated room, I would vote for a shared kitchen (Option A).
+
+The most compelling reason is that food has a unique ability to bring people together. A shared kitchen would allow residents to take cooking classes, exchange recipes from their cultures and prepare meals for community events. Newcomers could share traditional dishes, seniors could pass on family recipes and young people could acquire practical skills, forging connections across generations and backgrounds.
+
+Moreover, a kitchen would support a remarkably wide range of programs. It could host healthy-eating workshops, community dinners for isolated seniors and food preparation for fundraisers and holiday celebrations. Learning to cook nutritious, affordable meals is, after all, a skill that benefits people of every age and income.
+
+Admittedly, a multimedia room would open up exciting creative possibilities. However, most residents already own smartphones capable of recording and editing video, and the public library offers computers and some recording equipment.
+
+For these reasons, a shared kitchen would deliver the broadest and most lasting benefit to our community.`,
+  },
+  'ws-163': {
+    choice: 1,
+    text: `In my opinion, this year's Canada Day celebration should include modern activities (Option B).
+
+The most pressing reason is the need to engage young people. Many teenagers and young adults regard the traditional program as predictable, and a growing number simply stay home. A drone light show, a video game zone and live DJ performances would give them a compelling reason to attend, ensuring that the next generation feels connected to the community and its traditions.
+
+Moreover, some modern activities have practical advantages. A drone show, for instance, can produce spectacular images in the night sky without the noise, smoke and wildfire risk associated with fireworks, which also distress pets and many veterans.
+
+I recognize that the parade and pancake breakfast are cherished by families and long-time residents, and I would not wish to abolish them. Fortunately, the two approaches can easily coexist: the morning could retain its traditional events, while the evening showcases modern entertainment.
+
+In short, adding modern activities would make the celebration more inclusive, exciting and relevant for residents of every age.`,
+  },
+  'ws-164': {
+    choice: 1,
+    text: `In my view, the market should allocate most of its spaces to local artists and craftspeople (Option B).
+
+The key reason is that handmade goods would give the market a distinctive identity. Food trucks and bakeries appear at virtually every summer event, whereas a market showcasing local artisans would offer one-of-a-kind jewellery, pottery and artwork that visitors could not find anywhere else. This uniqueness is precisely what would draw both residents and tourists back weekend after weekend.
+
+Furthermore, prioritizing craft vendors would provide much-needed support to local artists. Retail rents are prohibitively expensive, so many talented makers have nowhere to sell their work. A street market would give them direct access to customers and a valuable source of income.
+
+To be fair, food vendors are popular and encourage visitors to linger. Nevertheless, the market would need only a handful of them to keep shoppers well fed; a few food trucks and a bakery would suffice, leaving the majority of spaces for local talent.
+
+All in all, favouring craft vendors would create a more memorable and community-focused market.`,
+  },
+  'ws-172': {
+    choice: 0,
+    text: `In my opinion, the library should offer a coding workshop (Option A).
+
+The foremost reason is that coding has become an essential skill. Technology now plays a role in almost every career, and learning to program at an early age nurtures logical thinking, problem-solving and perseverance. Building their own games and websites would also show children that they can create technology rather than merely consume it.
+
+Moreover, coding instruction is far less accessible than art. Private coding classes are often expensive, and many schools offer only limited computer science. A free program at the library would give every child, regardless of family income, the chance to explore a field that could shape their future.
+
+Some parents may argue that an art workshop would better encourage creativity. Yet coding is itself a creative pursuit, as children design characters, stories and visual layouts for their projects. Furthermore, art is already widely available through schools and community centres.
+
+For these reasons, a coding workshop would provide the most valuable and least available opportunity for children aged ten to fourteen.`,
+  },
+  'ws-187': {
+    choice: 0,
+    text: `I believe flu shots should be offered at community centres (Option A).
+
+The most important reason is that community centres would serve the entire population. Workplace clinics would reach only employees of large companies, leaving out many of those most vulnerable to influenza: seniors, young children, people with chronic illnesses, the self-employed and the unemployed. Community centres, on the other hand, are open to everyone and located in every neighbourhood.
+
+Moreover, evening and weekend hours would allow whole families to be vaccinated together. Parents could bring their children and elderly relatives at a convenient time, protecting the entire household at once. This is crucial, since the flu often spreads within families to those least able to fight it off.
+
+Granted, workplace clinics would spare employees the need to take time off. However, evening and weekend hours already accommodate most working people, so the added convenience would be relatively small compared with the number of residents it would exclude.
+
+For these reasons, community centre clinics would reach far more people and better protect public health.`,
+  },
+
+  // ---------- Education & Learning ----------
+  'ws-012': {
+    choice: 0,
+    text: `In my view, the school should construct a modern building with cutting-edge technology and flexible learning spaces (Option A).
+
+First and foremost, students must be prepared for a world transformed by technology. Interactive displays, reliable high-speed internet and up-to-date equipment would enable teachers to adopt more engaging methods and help students develop the digital literacy that higher education and virtually every career now demand.
+
+Furthermore, flexible spaces would cater to different ways of learning. Movable furniture and adaptable rooms would allow teachers to reconfigure a classroom within minutes for group projects, presentations or quiet independent work. Spacious classrooms would also relieve the overcrowding that a growing student population inevitably brings.
+
+Granted, outdoor areas and sports facilities are vital for students' physical health, and I would not wish to neglect them. Even so, a modern design can still incorporate a playing field, and students could make use of nearby parks and community sports facilities as well.
+
+Ultimately, a modern building would equip students with the skills and environment they need to thrive in the decades ahead.`,
+  },
+  'ws-017': {
+    choice: 1,
+    text: `I would urge the school to reduce homework and concentrate on in-class activities (Option B).
+
+The most compelling reason is that excessive stress actively undermines learning. Many high school students are already juggling demanding courses, part-time jobs and extracurricular commitments, and hours of homework each night leave them little time to rest, exercise or spend time with family. Exhausted, anxious teenagers retain far less than well-rested ones.
+
+Moreover, in-class activities are often more effective than homework. When students tackle problems in the classroom, teachers can spot misunderstandings immediately and intervene before they become entrenched. At home, by contrast, struggling students frequently give up or simply copy answers, gaining nothing from the exercise.
+
+Admittedly, extending the school day would provide additional instructional time. However, adding an hour to an already long day would likely leave students even more fatigued, so the extra time would yield diminishing returns. Were the school to lengthen the day, homework would almost certainly remain anyway.
+
+For these reasons, reducing homework would enhance both students' well-being and their academic performance.`,
+  },
+  'ws-025': {
+    choice: 0,
+    text: `In my opinion, the university should prioritize research in renewable energy technologies (Option A).
+
+The most persuasive argument is the urgency of climate change. Developing cleaner, more efficient energy sources is arguably the defining challenge of our time, and breakthroughs in this field could cut emissions, protect communities from extreme weather and create sustainable employment. A university that contributed to such progress would earn lasting international respect.
+
+Furthermore, renewable energy offers abundant funding opportunities. Governments and private companies are pouring unprecedented sums into clean technology, and they actively seek academic partners to conduct research and train specialists. Focusing on this area would place the university in an excellent position to secure major grants and industry collaborations.
+
+It is true that artificial intelligence is a dynamic field with immense potential. Nevertheless, AI research is dominated by technology giants with virtually unlimited resources, which would make it exceedingly difficult for the university to distinguish itself.
+
+For these reasons, renewable energy research would allow the university both to make a meaningful global contribution and to strengthen its reputation.`,
+  },
+  'ws-031': {
+    choice: 1,
+    text: `I would recommend taking students to a major science museum (Option B).
+
+The decisive advantage is the opportunity for hands-on learning. Interactive exhibits allow students to conduct experiments, explore how machines work and observe scientific principles in action, from static electricity to planetary motion. This kind of active participation turns abstract textbook concepts into vivid, memorable experiences.
+
+Moreover, a science museum caters to an unusually wide range of interests. Exhibits on space, the human body, technology, wildlife and the environment ensure that every student finds something captivating. Indeed, a student who finds science lessons dull might discover a passion that shapes their future studies or career.
+
+Admittedly, a national historical site would deepen students' understanding of their country's past. However, history can also be brought to life through documentaries, primary sources and virtual tours, whereas many interactive science exhibits simply cannot be replicated in a classroom.
+
+For these reasons, a science museum would make the field trip both genuinely educational and thoroughly enjoyable for all students.`,
+  },
+  'ws-033': {
+    choice: 1,
+    text: `In my view, the university should place more emphasis on extracurricular activities, personal statements and interviews (Option B).
+
+The fundamental problem with test scores is that they capture only a narrow slice of a student's abilities. A single exam cannot measure creativity, leadership, resilience or communication skills, all of which are crucial for success at university and beyond. Personal statements and interviews, by contrast, allow applicants to demonstrate their experiences, motivations and potential.
+
+Furthermore, a broader approach would make admissions fairer. Students from affluent families can often afford expensive test preparation, giving them a considerable advantage that reflects their resources rather than their talent. Evaluating a wider range of achievements would give gifted students from every background a genuine chance, precisely the kind of diverse student body the university hopes to attract.
+
+To be fair, standardized tests provide an objective benchmark of academic ability. The university could therefore retain them as one factor among many, while giving greater weight to applicants' broader accomplishments.
+
+For these reasons, a holistic admissions process would attract a more diverse and genuinely talented student body.`,
+  },
+  'ws-039': {
+    choice: 0,
+    text: `I would support a strict uniform policy (Option A).
+
+The most compelling argument is equality. When every student wears the same clothing, differences in family income become far less visible, and students who cannot afford designer brands are spared embarrassment and exclusion. This can significantly reduce bullying and foster a more inclusive atmosphere in which students are judged by their character rather than their clothes.
+
+Furthermore, uniforms minimize distractions and simplify daily life. Students no longer need to agonize over what to wear each morning or feel pressured to keep up with the latest fashion. Instead, they can devote their energy to their studies. A shared uniform also nurtures a sense of belonging and pride in the school.
+
+Admittedly, a relaxed dress code would allow students to express their individuality. Nevertheless, self-expression is hardly confined to clothing; students can showcase their personalities through their ideas, hobbies, accessories and the activities they pursue outside school.
+
+On balance, a uniform policy would promote fairness and create a more focused learning environment.`,
+  },
+  'ws-043': {
+    choice: 0,
+    text: `In my opinion, the university should focus on professional development courses for working adults (Option A).
+
+The foremost reason is soaring demand. As technology reshapes industry after industry, countless adults need to update their skills or retrain for entirely new careers. Flexible online courses would allow them to study in the evenings or at weekends without giving up their jobs, opening higher education to a vast group of learners who are currently underserved.
+
+Moreover, professional courses would forge valuable ties with employers. Companies could partner with the university to train their staff, generating a steady new revenue stream and ensuring that course content reflects genuine workplace needs. Graduates who advance in their careers would, in turn, enhance the university's reputation.
+
+Granted, expanding online degrees for international students would broaden the university's global reach. However, such students often face obstacles such as conflicting time zones and uncertainty about whether online degrees will be recognized in their home countries.
+
+For these reasons, professional development courses would address a pressing need while benefiting both learners and the university itself.`,
+  },
+  'ws-051': {
+    choice: 1,
+    text: `In my view, the university should develop a new study abroad program in a developing country (Option B).
+
+The principal reason is that such a program would offer a truly distinctive experience. Many students can visit Europe as tourists at some point in their lives, but very few will ever have the chance to live and work in a developing country. Contributing to community development projects would expose them to different ways of life and deepen their understanding of global issues such as poverty, public health and access to education.
+
+Furthermore, students would acquire skills that employers prize highly. Working alongside local communities demands adaptability, resourcefulness and sensitive cross-cultural communication, and it cultivates a lasting sense of social responsibility.
+
+Admittedly, an established European program offers a culturally rich environment and proven organization. However, the university already runs a successful program there, so expanding it would add relatively little that is new.
+
+For these reasons, a program in a developing country would provide students with the most meaningful and transformative international experience.`,
+  },
+  'ws-059': {
+    choice: 1,
+    text: `In my opinion, the university should construct new academic buildings and research facilities (Option B).
+
+The most compelling reason is that a university's reputation rests, above all, on the quality of its teaching and research. State-of-the-art laboratories, lecture halls and research centres would attract distinguished professors and ambitious students, and they would greatly strengthen the university's ability to secure research grants and partnerships with industry.
+
+Moreover, new academic facilities would benefit every student, not merely those living on campus. Overcrowded lecture halls and outdated laboratories hinder learning across all faculties, so modern facilities would raise the quality of education for the entire student body.
+
+Admittedly, new dormitories would foster a stronger campus community and ease the housing shortage that many students face. Nevertheless, private developers frequently build student residences near universities, whereas academic and research facilities can be provided only by the university itself.
+
+For these reasons, investing in academic buildings and research facilities would yield the greatest and most enduring benefits for the institution and its students.`,
+  },
+  'ws-063': {
+    choice: 1,
+    text: `In my view, the school should expand its arts and music programs (Option B).
+
+The most persuasive reason is that the arts nurture creativity and self-expression. Painting, drama and music allow students to explore their emotions, build confidence and approach problems from original angles, abilities that are increasingly prized in a world demanding innovation and imaginative thinking.
+
+Furthermore, arts programs provide a sense of belonging for students who are not drawn to sports. Not every teenager enjoys competitive athletics, yet many discover remarkable talents on the stage, in the band room or in the art studio. Expanding these programs would ensure that more students feel included, valued and motivated to participate in school life.
+
+Admittedly, sports promote physical fitness, teamwork and school spirit. However, students already take compulsory physical education classes, and most schools offer a reasonable selection of teams, whereas arts programs are often the first to be cut when budgets tighten.
+
+For these reasons, expanding arts and music would create a more balanced, inclusive and enriching school experience.`,
+  },
+  'ws-066': {
+    choice: 1,
+    text: `In my opinion, the university should invest in digital resources and online databases (Option B).
+
+First and foremost, digital resources provide immediate access to the latest research. Academic articles appear online months, sometimes years, before they reach print, and databases allow students and faculty to search thousands of sources in seconds. For anyone conducting serious research, this speed and breadth are simply indispensable.
+
+Moreover, digital collections are available around the clock and from anywhere. Students who study late at night, commute from distant suburbs or take courses online can consult materials without setting foot in the library, and multiple users can read the same e-book or article simultaneously, eliminating the frustration of waiting for a single copy.
+
+Granted, many students still value physical books and quiet places to study, and these deserve attention. However, study spaces could be improved gradually through the regular budget, while the main investment focuses on resources that serve the entire university community.
+
+For these reasons, digital resources would provide the strongest support for both research and learning.`,
+  },
+  'ws-072': {
+    choice: 1,
+    text: `In my view, the school should allow students to wear casual, appropriate clothing (Option B).
+
+The most compelling reason is that clothing is an important means of self-expression. Teenagers are in the process of forming their identities, and choosing what to wear helps them develop confidence and independence. A sensible dress code would preserve this freedom while still maintaining a respectful school environment.
+
+Furthermore, casual clothing is more comfortable and affordable. Uniforms can be surprisingly expensive, particularly for families with several children, each of whom needs multiple sets. Allowing students to wear clothes they already own would ease this financial burden and would also be more practical for physical education, art and science classes.
+
+Admittedly, uniforms can promote equality and reduce distractions. However, a clear dress code would still prohibit inappropriate clothing, and bullying is far better addressed through education, supervision and support than by requiring everyone to dress identically.
+
+For these reasons, a casual dress code would respect students' individuality while maintaining an orderly and respectful learning environment.`,
+  },
+  'ws-075': {
+    choice: 1,
+    text: `In my opinion, the university should place greater emphasis on extracurricular activities and leadership roles (Option B).
+
+The principal reason is that leadership and community involvement are strong predictors of future success. Students who run clubs, volunteer regularly or organize community projects have already demonstrated responsibility, initiative and the ability to work with others. These qualities are essential not only for thriving at university but also for making a meaningful contribution in professional life.
+
+Moreover, this approach would help the university build a more diverse student body. Some highly capable students underperform on standardized tests because of test anxiety or limited access to costly preparation courses. Recognizing their achievements beyond the classroom would give them a fair opportunity to demonstrate their potential.
+
+To be fair, strong academic performance remains important, since university courses are demanding. The university could therefore set a minimum academic threshold, while giving greater weight to leadership and service when choosing among qualified applicants.
+
+For these reasons, emphasizing extracurricular involvement would attract well-rounded, diverse and highly motivated students.`,
+  },
+  'ws-078': {
+    choice: 1,
+    text: `I firmly believe the school should focus on restorative practices and conflict resolution (Option B).
+
+The most compelling reason is that restorative practices teach students to learn from their mistakes. Rather than simply serving a detention, a student who misbehaves is guided to understand how their actions affected others and to take responsibility for repairing the harm. In doing so, they develop empathy, communication and problem-solving skills that will serve them for life.
+
+Furthermore, this approach improves the school climate over the long term. When conflicts are resolved through dialogue, relationships between students and staff grow stronger, and repeat incidents become considerably less likely. Strict punishments, by contrast, may suppress misbehaviour temporarily, but they rarely address its underlying causes, such as stress at home or unresolved disputes.
+
+Admittedly, clear rules and consequences are necessary for maintaining order. Restorative practices, however, do not abolish rules; they simply shift the emphasis from punishment to genuine improvement.
+
+For these reasons, restorative practices would foster a more supportive, respectful and effective learning environment.`,
+  },
+  'ws-081': {
+    choice: 0,
+    text: `In my opinion, the university should place its emphasis on STEM programs (Option A).
+
+The most compelling reason is the strong demand in the job market. Fields such as engineering, software development, healthcare and data science are expanding rapidly, and employers across Canada report persistent shortages of qualified graduates. Expanding STEM programs would prepare students for well-paid, stable careers and enable them to find employment soon after graduation, which is precisely what the committee aims to achieve.
+
+Furthermore, STEM graduates drive innovation and economic growth. They design new technologies, improve medical treatments and develop solutions to environmental challenges. A university renowned for its STEM programs would also attract research funding, industry partnerships and talented faculty.
+
+Admittedly, the humanities and social sciences cultivate critical thinking and cultural awareness, which are undeniably valuable. Nevertheless, STEM students could be required to take elective courses in these disciplines, ensuring that they receive a well-rounded education without sacrificing job readiness.
+
+For these reasons, expanding STEM programs would best serve both students and the needs of the job market.`,
+  },
+  'ws-097': {
+    choice: 1,
+    text: `As a parent, I would support replacing written homework with daily reading time (Option B).
+
+The most persuasive reason is that reading strengthens skills across every subject. Children who read regularly build a richer vocabulary, sharper comprehension and more fluent writing, and these abilities help them make sense of word problems in mathematics, instructions in science and texts in social studies. Thirty minutes with a book arguably accomplishes more than thirty minutes of repetitive worksheets.
+
+Moreover, allowing children to choose their own books fosters a lifelong love of reading. Rather than viewing homework as a chore to be rushed through, they can lose themselves in stories and subjects that genuinely interest them. Reading together can also become a cherished family routine instead of a nightly source of tension and tears.
+
+Admittedly, regular written practice helps young students master spelling and arithmetic. However, teachers could provide this practice during class, where they can immediately help those who are struggling, rather than leaving parents to explain methods they may not fully understand.
+
+For these reasons, daily reading would offer greater educational and emotional benefits than written homework.`,
+  },
+  'ws-107': {
+    choice: 1,
+    text: `In my opinion, the college should continue to hold live lectures on campus (Option B).
+
+The most important reason is interaction. During a live lecture, students can ask questions the moment confusion arises, take part in discussions and benefit from the questions their classmates raise. Recorded lessons, by contrast, are all too easy to postpone or to watch passively in the background while scrolling through a phone, and many students fall weeks behind without realizing it.
+
+Furthermore, attending lectures in person helps first-year students adjust to college life. Meeting classmates, forming study groups and establishing a regular weekly routine are invaluable during this transitional year. Students who learn exclusively through videos often feel isolated, and isolation is one of the main reasons that first-year students lose motivation or drop out.
+
+Admittedly, recorded lessons offer flexibility and allow students to review difficult material at their own pace. Fortunately, the college could easily record its live lectures and post them online afterwards, combining the benefits of both approaches.
+
+For these reasons, live lectures would better support learning and student success.`,
+  },
+  'ws-116': {
+    choice: 1,
+    text: `I believe report cards should show detailed written comments instead of letter grades (Option B).
+
+The principal reason is that comments convey far more useful information. A letter grade tells parents how well their child performed, but it says nothing about why. Detailed comments, on the other hand, can highlight a student's particular strengths, pinpoint specific difficulties and suggest concrete steps for improvement. With this information, parents can support their children far more effectively at home.
+
+Moreover, written comments can reduce stress and unhealthy competition. Many middle school students become fixated on achieving an "A" and constantly compare themselves with classmates, which can damage their confidence. Comments encourage them to focus on their own progress and on the process of learning rather than on a single letter.
+
+Admittedly, letter grades are easy to understand at a glance. However, teachers could add a brief overall summary of each student's level, such as "meeting expectations", so parents would enjoy both clarity and detail.
+
+For these reasons, detailed comments would better support students' learning and development.`,
+  },
+  'ws-124': {
+    choice: 1,
+    text: `In my view, courses should end with a major project rather than a final exam (Option B).
+
+The most compelling argument is that projects reveal deeper understanding. Instead of cramming facts the night before and forgetting them a week later, students must research a topic, analyze information and apply what they have learned to a real problem. These are precisely the skills they will need at university and in their future careers.
+
+Furthermore, projects allow students to demonstrate their abilities more accurately. Some students understand the material thoroughly but freeze under the pressure of a two-hour exam. Working over several weeks gives them time to plan, seek feedback and revise their work, so the final result reflects what they genuinely know.
+
+Admittedly, exams are seen as fairer and help students prepare for university. Nevertheless, students could still write shorter tests throughout the course to practise exam skills, while the final assessment takes the form of a project.
+
+For these reasons, major projects would provide a fairer and more meaningful measure of students' learning.`,
+  },
+  'ws-159': {
+    choice: 1,
+    text: `In my opinion, the university should switch to a meal points system (Option B).
+
+The decisive advantage is flexibility. Students' timetables vary enormously, and many simply cannot reach the main cafeteria during its opening hours because of classes, labs or part-time jobs. A points system would allow them to eat at any outlet on campus, whenever and wherever is most convenient, rather than skipping meals or buying food elsewhere at their own expense.
+
+Moreover, students would pay only for what they actually eat. Under the current plan, a student who regularly misses breakfast pays exactly the same as one who eats three full meals a day. A points system would be considerably fairer, and it could help students on tight budgets save a meaningful amount over the year.
+
+Admittedly, an unlimited plan guarantees that students never run out of food and encourages regular eating. However, the university could offer several points packages, so that students with larger appetites could choose a bigger plan.
+
+For these reasons, a meal points system would better suit students' diverse needs and lifestyles.`,
+  },
+  'ws-160': {
+    choice: 0,
+    text: `In my opinion, the language school should offer its French courses in a classroom (Option A).
+
+The fundamental reason is that speaking a language fluently requires frequent, spontaneous conversation. In a classroom, students can practise with their teacher and classmates, receive immediate corrections on their pronunciation and grammar, and learn from one another's mistakes. This constant, natural interaction is what builds the confidence needed to speak in real situations.
+
+Moreover, classroom courses help adult learners stay motivated. Attending class two evenings a week creates a routine and a sense of commitment, and students are far more likely to persevere when they know their teacher and classmates expect to see them. Many adults who enrol in online courses, by contrast, gradually fall behind and quietly abandon them.
+
+Admittedly, online lessons offer convenience for busy adults. However, a single weekly virtual conversation session provides only limited speaking practice, which is precisely the skill most learners struggle with.
+
+For these reasons, classroom courses would help students make faster and more lasting progress.`,
+  },
+  'ws-177': {
+    choice: 1,
+    text: `In my view, schools should use virtual reality only in selected lessons (Option B).
+
+The most important consideration is balance. VR can be a superb tool for specific purposes, such as a virtual visit to ancient Rome or a chemistry experiment that would be too dangerous to conduct in a classroom. Using it across every subject, however, would inevitably reduce the time students spend reading, writing, debating ideas and interacting face to face, all of which remain essential to a sound education.
+
+Furthermore, limited use would be far more practical and affordable. VR headsets are costly, require regular maintenance and depend on technical support that many schools lack. Using them selectively would allow schools to control costs while still offering students memorable experiences.
+
+Admittedly, using VR throughout the curriculum might make lessons more engaging. Yet experts have raised concerns about the effects of prolonged headset use on children's eyesight, balance and attention, so a cautious approach seems wiser.
+
+For these reasons, limited use would let students enjoy the benefits of VR without sacrificing proven teaching methods.`,
+  },
+  'ws-184': {
+    choice: 0,
+    text: `In my opinion, the adult education centre should offer a dance class (Option A).
+
+The most compelling reason is that dance is an inherently social activity. Salsa and ballroom classes involve working with partners, changing partners regularly and sharing plenty of laughter, so participants naturally get to know one another. This would be particularly valuable for adults who have recently moved to the area or are looking for ways to build a social circle.
+
+Furthermore, dance offers remarkable physical and mental benefits. It improves fitness, balance and coordination, and it is an excellent way to relieve stress after a long working day. Because it is so energetic and enjoyable, participants tend to attend regularly, which is not always the case with other forms of exercise.
+
+Admittedly, golf is a sport that people can enjoy well into old age. However, it requires expensive clubs, green fees and access to a course, which may prevent many participants from continuing once the class ends. Dancing, by contrast, requires nothing more than comfortable shoes.
+
+For these reasons, a dance class would be more accessible, sociable and beneficial for the community.`,
+  },
+  'ws-186': {
+    choice: 1,
+    text: `In my view, the new literacy program should help children who are behind in reading (Option B).
+
+The most compelling reason is that reading is the foundation of all future learning. Children who fall behind in reading soon struggle in every subject, because mathematics problems, science texts and history lessons all depend on it. Without early support, this gap tends to widen year after year, eroding their confidence and sometimes leading them to disengage from school entirely.
+
+Furthermore, intervening early has a lasting impact. Strong literacy skills greatly increase a child's chances of finishing high school, pursuing further education and securing stable employment. Free after-school tutoring is especially important for families who cannot afford private tutors, so the program would also help reduce inequality in our community.
+
+Admittedly, many seniors need help with reading and digital skills, and their needs should not be ignored. Nevertheless, several programs for seniors already exist, such as library workshops and volunteer-led computer classes, whereas free tutoring for children remains scarce.
+
+For these reasons, a program for children would deliver the greatest long-term benefit.`,
+  },
 };
