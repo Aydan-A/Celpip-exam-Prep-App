@@ -952,4 +952,394 @@ Furthermore, a Mars mission captures public imagination like few other projects,
 
 For these reasons, I firmly believe Mars should be the agency's priority for the next ten years.`,
   },
+
+  // ---------- Health & Wellness ----------
+  'ws-020': {
+    choice: 1,
+    text: `In my opinion, the company should provide the plan with higher premiums but lower deductibles (Option B).
+
+The main advantage of this plan is financial security when employees need it most. Medical problems rarely arrive at a convenient time, and a sudden illness or injury can bring bills of several thousand dollars. With a high deductible, employees would have to pay a large share of these costs themselves, precisely when they are already under stress. Lower deductibles ensure that a health crisis does not also become a financial crisis.
+
+Furthermore, predictable monthly payments make budgeting easier. Employees know exactly how much will be deducted from each paycheque, rather than facing unexpected expenses. This is especially valuable for employees with children or chronic conditions, who visit doctors regularly.
+
+Granted, a low-premium plan would appear more affordable upfront and could suit young, healthy employees. However, it may discourage people from seeking medical care early, which can allow minor problems to become serious and expensive.
+
+Therefore, I believe the plan with lower deductibles would offer employees greater protection and peace of mind.`,
+  },
+  'ws-024': {
+    choice: 0,
+    text: `I would recommend that the company offer group fitness classes at the office (Option A).
+
+The most important factor is convenience. Many employees intend to exercise but struggle to find the time after long working days and family responsibilities. If classes are held at the office during lunch or right after work, there is no need to travel, and exercise becomes part of the daily routine rather than an extra commitment.
+
+Moreover, group classes provide motivation and structure. A scheduled session with an instructor and colleagues makes it far more likely that people will attend regularly, since it is harder to skip a class when others are expecting you. These classes would also help employees from different departments get to know one another, which would improve team spirit.
+
+It is true that gym memberships offer more choice of activities and schedules. However, studies show that many people who receive gym memberships rarely use them, so the company may end up paying for benefits that go to waste.
+
+Overall, office fitness classes would encourage far more employees to stay active and healthy.`,
+  },
+  'ws-035': {
+    choice: 1,
+    text: `For our wellness challenge, I would strongly support the step-count challenge (Option B).
+
+My main concern with a weight loss challenge is that it could do more harm than good. Weight is a sensitive personal matter, and competing publicly over it can make some colleagues feel embarrassed or pressured. It may even encourage unhealthy behaviours such as crash dieting, which is the opposite of what a wellness program should achieve.
+
+A step-count challenge, by contrast, is inclusive and positive. Employees of every age, size and fitness level can participate, and the focus is simply on moving more. Walking is easy to fit into daily life, whether by taking the stairs, going for a lunchtime stroll or walking part of the way to work, and it brings well-documented benefits for heart health and mood.
+
+Furthermore, steps are easy to track with a phone, and teams could compete together, which would build camaraderie.
+
+In short, a step-count challenge would encourage healthier habits in a way that is fair, motivating and enjoyable for everyone.`,
+  },
+  'ws-046': {
+    choice: 0,
+    text: `In my view, the wellness program should focus on mental health support (Option A).
+
+The most compelling reason is the growing level of stress in today's workplaces. Heavy workloads, tight deadlines and the difficulty of switching off from emails have made anxiety and burnout extremely common. Yet many employees suffer silently because counselling is expensive and they do not know where to turn. Providing access to professional support could make a profound difference to their well-being.
+
+Furthermore, poor mental health has a direct impact on the company. Stressed employees are more likely to take sick leave, make mistakes and eventually resign. Investing in stress management workshops and counselling would therefore improve productivity and retention as well as employees' lives.
+
+Physical health, of course, is also important. However, there are already many affordable ways for people to stay fit, such as walking, community sports and online workouts, whereas confidential mental health support is much harder to access independently.
+
+For these reasons, I am convinced that focusing on mental health would bring the greatest benefit to both employees and the company.`,
+  },
+  'ws-056': {
+    choice: 1,
+    text: `I believe the city's public health campaign should focus on mental health awareness and support (Option B).
+
+To begin with, mental health issues affect a remarkably large proportion of residents, yet they remain far less understood than physical health. Most people already know that they should eat well and exercise, as this message has been promoted for decades. By contrast, many still feel ashamed to talk about anxiety or depression, and they often do not know what local services are available.
+
+Moreover, raising awareness can save lives. When residents learn to recognize warning signs in themselves and others, they are more likely to seek help early, before problems become severe. Providing information about counselling services and support groups would make help accessible to people who might otherwise struggle alone.
+
+Admittedly, promoting healthy eating and exercise would help prevent chronic diseases. Interestingly, though, good mental health often encourages healthier lifestyles, as people who feel supported are more motivated to look after their bodies.
+
+For these reasons, a mental health campaign would address the city's most pressing and neglected health need.`,
+  },
+  'ws-062': {
+    choice: 0,
+    text: `Since the main goal of this program is to reduce workplace accidents, I believe the company should focus on safety training and accident prevention (Option A).
+
+The most persuasive reason is that safety training addresses the problem directly. Regular workshops ensure that employees know how to use equipment correctly, recognize hazards and respond quickly in an emergency. Even experienced staff can become careless over time, so frequent reminders and updated protocols are essential for preventing injuries.
+
+Furthermore, accidents have serious consequences for everyone involved. An injured employee may suffer pain and lost income for months, while the company faces compensation costs, lower productivity and possible legal action. Preventing even a single serious accident would easily justify the cost of the training.
+
+To be fair, a wellness program could reduce stress and burnout, which sometimes contribute to mistakes. Nonetheless, wellness activities do not teach employees the practical skills needed to work safely, and they could be introduced separately at a later stage.
+
+In conclusion, safety training is the most effective way to protect employees and achieve the program's goal of reducing accidents.`,
+  },
+  'ws-096': {
+    choice: 1,
+    text: `I would vote for the fitness centre to buy new cardio machines (Option B).
+
+The most pressing problem at the centre is the lack of equipment. During busy hours, members regularly wait fifteen minutes or more for a treadmill or bike, and many simply give up and leave. New machines would solve a problem that affects almost every member, every day, which would make memberships far more worthwhile.
+
+Moreover, the current equipment is old and unreliable. Worn-out machines not only break down frequently but can also be unsafe, increasing the risk of injury. Modern cardio machines are more comfortable, offer built-in workout programs and track progress, which would motivate members to exercise more consistently.
+
+Admittedly, a personal trainer would offer valuable advice, particularly for beginners. However, a single trainer could only work with a limited number of members, and plenty of reliable fitness guidance is available online. Members who want personal training could also book it privately.
+
+For these reasons, new cardio machines would benefit the greatest number of members and improve the centre for everyone.`,
+  },
+  'ws-106': {
+    choice: 1,
+    text: `In my opinion, the room should be turned into a stretching and mobility area (Option B).
+
+The main advantage is versatility. A stretching area with mats, foam rollers and balance equipment would serve a wide variety of members: athletes warming up, seniors working on their balance and anyone recovering from an injury. It could also host small yoga classes, adding new programs to the centre without the need for extra space.
+
+Moreover, stretching and mobility work offers lasting health benefits. Many people neglect flexibility, which can lead to stiffness, back pain and injuries over time. Having a dedicated, well-equipped space would encourage members to include these exercises in their routines, especially if staff offered simple guidance on how to use the equipment.
+
+Granted, a sauna would be a pleasant way to relax after a workout. However, it would be expensive to install and operate, and it might not be suitable for members with certain health conditions, such as heart problems or high blood pressure.
+
+For these reasons, a stretching and mobility area would provide greater value for a larger number of members.`,
+  },
+  'ws-115': {
+    choice: 0,
+    text: `I believe the clinic should continue to accept walk-in patients (Option A).
+
+The most important reason is that health problems are often unpredictable. When someone develops a high fever, an infection or a painful injury, they need to see a doctor that day, not next week. If the clinic switches to booked appointments only, many patients who cannot get a same-day slot will end up in hospital emergency rooms, which are already overcrowded.
+
+Furthermore, a walk-in system is essential for people without a family doctor. In our area, many residents, including newcomers, have been on waiting lists for months, and the walk-in clinic is their only access to primary care. Restricting it to appointments would make it even harder for them to receive treatment.
+
+Long waiting times are certainly frustrating. However, the clinic could reduce them by introducing an online check-in system, which would allow patients to reserve a place in the queue and arrive closer to their turn.
+
+All things considered, keeping walk-in access is vital to ensure that everyone can see a doctor when they truly need one.`,
+  },
+  'ws-123': {
+    choice: 1,
+    text: `In my view, the company should create a group exercise studio (Option B).
+
+The key advantage of a studio is that it would appeal to a much wider range of employees. A free-weights area mainly attracts those who already lift weights and feel confident using the equipment. Many colleagues, particularly beginners, find it intimidating. Classes such as yoga, Pilates and spinning, on the other hand, welcome all fitness levels, with an instructor showing participants exactly what to do.
+
+Furthermore, group classes encourage regular attendance. Exercising alongside colleagues at a scheduled time makes it easier to stay committed, and it also creates opportunities to socialize and build relationships across departments. Yoga and Pilates have the added benefit of reducing stress and back pain caused by long hours at a desk.
+
+I recognize that a free-weights area allows people to exercise whenever they like. However, a studio could also be open for individual use outside class times, so employees would not lose that flexibility.
+
+For these reasons, a group exercise studio would encourage more employees to stay active and healthy.`,
+  },
+  'ws-131': {
+    choice: 0,
+    text: `I would support launching a mobile clinic to visit small towns and rural areas (Option A).
+
+The most compelling reason is fairness. Residents of rural communities often have no clinic nearby, so seeing a doctor can mean driving for hours, taking an entire day off work and paying for fuel. For seniors who no longer drive and families without a car, the journey may be impossible, and as a result, health problems go untreated until they become serious.
+
+Moreover, a mobile clinic would focus resources where they are needed most. City residents already have several options, including walk-in clinics and pharmacies. Bringing a doctor and nurse directly to underserved communities would make a far greater difference to people's health than adding weekend hours in a city that is already relatively well served.
+
+It is true that weekend hours would help working people who cannot visit on weekdays. Still, these residents at least have access to some care, whereas many rural residents have almost none.
+
+In conclusion, a mobile clinic would close the gap in access to health care and benefit the people who need it most.`,
+  },
+  'ws-138': {
+    choice: 0,
+    text: `In my opinion, the clinic should offer longer, twenty-minute appointments (Option A).
+
+The main reason is the quality of care. Ten minutes is rarely enough time for a doctor to listen carefully, ask follow-up questions and explain a diagnosis. Patients often feel rushed and leave without mentioning all of their concerns, and doctors may miss important details. Longer appointments would allow a more thorough examination and a proper conversation about treatment.
+
+Moreover, longer appointments could actually save time overall. At present, many patients have to book several separate visits because the clinic limits each appointment to a single issue. Being able to discuss multiple concerns at once would reduce repeated visits and make the system more efficient.
+
+Admittedly, patients might have to wait somewhat longer to get an appointment. However, urgent cases could still be accommodated through a few same-day slots reserved each morning, so those with pressing problems would not be left waiting.
+
+For these reasons, I believe twenty-minute appointments would provide better care and greater satisfaction for patients.`,
+  },
+  'ws-145': {
+    choice: 1,
+    text: `I would vote for the new benefit to cover counselling (Option B).
+
+The most convincing argument is that mental health support is both vital and difficult to afford. A session with a psychologist can cost well over a hundred dollars, so many people who are struggling with stress, anxiety or grief never seek help. Covering these sessions would remove the financial barrier and encourage employees to get support before problems become overwhelming.
+
+Furthermore, mental health affects every aspect of work. Employees who are dealing with burnout or personal difficulties often find it hard to concentrate, make more mistakes and take more sick days. Providing counselling would therefore benefit the company as much as the individual.
+
+Granted, physiotherapy is very useful for people with injuries or back pain, which are common among office workers. However, many such problems can be prevented through simple exercises, better posture and ergonomic equipment, which the company could also provide at low cost.
+
+To sum up, covering counselling would address one of the most widespread and costly health challenges employees face today.`,
+  },
+  'ws-153': {
+    choice: 1,
+    text: `In my view, the van service should operate on demand with advance booking (Option B).
+
+The most important reason is accessibility. Many seniors and people with disabilities have great difficulty getting to a fixed stop, especially in winter, when sidewalks are covered in snow and ice. Being picked up directly at home would remove this obstacle entirely and make the service truly accessible to the people it is designed for.
+
+Furthermore, medical appointments are scheduled at many different times. A fixed timetable would force passengers to arrive very early or wait for hours after their appointment, which can be exhausting for those who are unwell. An on-demand service would match each ride to the passenger's actual appointment time.
+
+Admittedly, booking a day in advance requires some planning, and a fixed schedule may seem simpler. However, most medical appointments are arranged days or weeks ahead, so booking the van at the same time would be easy. Family members could also help with bookings when necessary.
+
+For these reasons, an on-demand service would be far more convenient, comfortable and safe for its users.`,
+  },
+  'ws-170': {
+    choice: 0,
+    text: `I believe the clinic should switch to digital health records (Option A).
+
+The most significant benefit is faster, safer care. With digital records, a specialist or hospital can instantly see a patient's medical history, allergies and medications. In an emergency, this information could save lives. Paper files, by contrast, must be photocopied, faxed or mailed, which causes delays, and they can easily be misplaced or misread because of illegible handwriting.
+
+Moreover, patients would benefit from viewing their own test results online. Instead of waiting days for a phone call or booking an appointment simply to hear that everything is normal, they could check their results as soon as they are available. This would also free up time for doctors and staff.
+
+I understand that some patients are concerned about privacy and data breaches. However, paper records are not perfectly safe either; they can be lost, stolen or destroyed in a fire. Modern digital systems use strong encryption and access controls, which offer better protection when properly managed.
+
+Overall, digital records would make health care more efficient, accurate and convenient for patients.`,
+  },
+  'ws-176': {
+    choice: 0,
+    text: `In my view, genetic testing should be limited to medical purposes (Option A).
+
+The primary concern is the sensitivity of genetic information. A person's DNA reveals not only their own health risks but also information about their parents, siblings and children. When companies sell tests directly to the public, this data may be stored, shared or sold to third parties, with little control over how it is used. Once genetic data is exposed, it cannot be changed like a password.
+
+Secondly, genetic results can be confusing and distressing without professional guidance. A test might suggest an increased risk of a serious disease, leaving people anxious and uncertain about what it means. When tests are ordered by a doctor, patients receive proper interpretation, counselling and advice on preventive measures.
+
+Admittedly, many people are curious about their ancestry and personal traits, and restricting access may seem overly cautious. However, the potential harm to privacy and well-being outweighs the benefits of satisfying curiosity.
+
+For these reasons, I firmly believe genetic testing should remain a medical service rather than a consumer product.`,
+  },
+
+  // ---------- Leisure & Culture ----------
+  'ws-018': {
+    choice: 1,
+    text: `I would choose an exhibit on the evolution of technology (Option B).
+
+The most compelling reason is relevance to visitors' everyday lives. Almost everyone uses smartphones, computers and countless other devices, yet few people understand how these inventions developed. An exhibit tracing innovations from the printing press to artificial intelligence would help visitors see how technology has shaped the way we work, communicate and live.
+
+Furthermore, a technology exhibit lends itself to interactive displays. Visitors could operate early machines, compare old and new devices and experiment with hands-on activities, which would make the museum particularly attractive to families and school groups. Interactive exhibits tend to draw larger crowds and encourage repeat visits.
+
+Admittedly, an exhibit on ancient civilizations would showcase rare and fascinating artifacts. However, many museums already offer similar displays, whereas a well-designed technology exhibit would offer something distinctive and help the museum attract a younger audience.
+
+For these reasons, I believe an exhibit on the evolution of technology would engage the widest range of visitors.`,
+  },
+  'ws-026': {
+    choice: 1,
+    text: `In my opinion, the city should develop a cultural centre showcasing local art, history and traditions (Option B).
+
+The decisive advantage is uniqueness. Theme parks exist in many cities, and our city would struggle to compete with large, well-established parks elsewhere. A cultural centre, on the other hand, would offer something that visitors cannot find anywhere else: an authentic experience of our region's heritage. This distinctive identity is exactly what draws tourists to choose one destination over another.
+
+Moreover, a cultural centre would benefit local residents and artists year-round. It could host exhibitions, workshops, performances and festivals, providing income and exposure for local artists and craftspeople. A theme park, by contrast, would largely benefit the company that operates it, and in our climate, many rides would close for much of the winter.
+
+To be fair, a theme park might attract more families in the short term. Nonetheless, a cultural centre is a more sustainable investment that would strengthen the city's identity and draw visitors for generations.
+
+For these reasons, I firmly support developing a cultural centre.`,
+  },
+  'ws-029': {
+    choice: 0,
+    text: `I would strongly support commissioning a series of murals by local artists (Option A).
+
+The main advantage of murals is their visibility. Unlike a sculpture garden, which residents would need to make a special trip to visit, murals would transform walls along busy streets in many neighbourhoods. Thousands of people would encounter them every day on their way to work, school or the shops, bringing colour and life to areas that are currently dull or neglected.
+
+Furthermore, murals are an excellent way to engage the community. Local artists could involve residents in choosing themes that reflect the neighbourhood's history and cultures, and young people could even help with the painting. This sense of ownership tends to reduce graffiti and vandalism, as residents take pride in protecting their art.
+
+Granted, a sculpture garden would combine art and nature in an appealing way. However, sculptures are expensive to commission and install, so the same budget would produce far fewer works of art.
+
+For these reasons, murals would beautify more of the city and involve far more residents.`,
+  },
+  'ws-045': {
+    choice: 0,
+    text: `In my view, the company should create a luxury theatre with reclining seats, gourmet food and premium services (Option A).
+
+The main reason is that cinemas today must compete with home streaming. Most people can now watch new films on large televisions from the comfort of their own sofas. To persuade them to go out, a theatre needs to offer an experience that is clearly superior, and spacious reclining seats, high-quality food and attentive service do exactly that.
+
+Moreover, a luxury theatre would appeal to a broad and profitable audience. Couples on a date night, friends celebrating a special occasion and professionals looking to relax would all be willing to pay higher prices for comfort. The added revenue from food and drinks would also make the business more financially stable.
+
+Admittedly, a retro theatre would have a certain charm and could attract dedicated film fans. However, this audience is relatively small, and classic films are easily available online. The luxury theatre could still hold occasional classic movie nights to satisfy them.
+
+Overall, a luxury theatre would attract more customers and give the business a stronger future.`,
+  },
+  'ws-061': {
+    choice: 0,
+    text: `For this year's festival, I would choose to celebrate the city's historical heritage (Option A).
+
+The most compelling reason is that heritage gives the festival a unique identity. Many cities host contemporary music and art events, but only our city can showcase its own traditional music, dances, food and crafts. Tourists are increasingly looking for authentic cultural experiences, and a heritage festival would give them a memorable reason to visit.
+
+In addition, a heritage theme would bring generations together. Grandparents could share traditions with grandchildren, and local craftspeople and cultural groups would have the chance to pass on skills that might otherwise disappear. This sense of shared history would strengthen community pride and connection.
+
+To be fair, the modern art and music scene reflects the city's current energy and would appeal to younger audiences. However, the two need not be exclusive; contemporary artists could be invited to reinterpret traditional music or crafts, connecting the past and present.
+
+For these reasons, I believe a heritage theme would create the most meaningful and distinctive festival for both residents and tourists.`,
+  },
+  'ws-077': {
+    choice: 1,
+    text: `In my opinion, the city should install sculptures and art pieces throughout the city (Option B).
+
+The main advantage of this approach is accessibility. A single large mural, however impressive, would benefit mainly the people who live or work near it. Spreading art pieces across different neighbourhoods would bring culture to many more residents, including those in areas that rarely receive public investment.
+
+Furthermore, a diverse collection would offer a richer experience. Different artists could contribute works in various styles and materials, reflecting the many cultures and communities that make up our city. Residents and visitors could even follow a self-guided art walk, encouraging them to explore parts of the city they might otherwise never visit, which would also benefit local businesses.
+
+Admittedly, a large mural in a prominent location could become an iconic landmark. Nonetheless, murals can fade or be damaged by weather over time, whereas well-made sculptures can last for decades with minimal maintenance.
+
+All in all, art installed throughout the city would reach more people and create a more inclusive public art experience.`,
+  },
+  'ws-091': {
+    choice: 1,
+    text: `I believe the arts centre should use the grant to buy new equipment for members to borrow (Option B).
+
+The most compelling reason is that equipment is often the biggest obstacle for young artists. Good microphones, amplifiers, cameras and lighting are extremely expensive, and many talented young people simply cannot afford them. Allowing members to borrow this equipment for free would enable them to record music, make films and develop their skills in ways that are currently impossible.
+
+Moreover, equipment can be used far beyond the walls of the centre. Members could take cameras to film outdoors, bring amplifiers to local performances or record music at home, so the benefits would extend throughout the community. A larger studio, by contrast, would help only those who are able to come to the centre.
+
+To be fair, a bigger studio would provide more room for rehearsals and small performances. However, as some board members have pointed out, the centre already has enough space, and renting a larger studio would create an ongoing expense rather than a lasting asset.
+
+For these reasons, new equipment would give young artists the greatest opportunity to grow.`,
+  },
+  'ws-101': {
+    choice: 0,
+    text: `In my view, the gallery should allow visitors to take photos without flash (Option A).
+
+The most persuasive argument is the free publicity that photography would provide. When visitors share pictures of artworks on social media, they effectively recommend the gallery to hundreds of friends and followers. This kind of word-of-mouth promotion is especially valuable for attracting younger visitors, who often discover places to visit through photos online.
+
+Moreover, a photography ban is increasingly out of step with visitors' expectations. Many leading museums around the world now permit non-flash photography, recognizing that people enjoy capturing pieces that move them and looking at them again later. Allowing photos would make our gallery feel more welcoming and modern.
+
+I understand the concern that people taking pictures may block others' views. However, the gallery could post polite signs asking visitors to be considerate and keep photos brief, and staff could intervene in crowded rooms. Certain sensitive or loaned works could still be marked as no-photo exceptions.
+
+For these reasons, allowing non-flash photography would benefit both visitors and the gallery itself.`,
+  },
+  'ws-110': {
+    choice: 0,
+    text: `I would prefer the library to show classic films at its Friday movie nights (Option A).
+
+The main reason is that classic films offer an experience that is difficult to find elsewhere. Recent releases can be watched on streaming services or at commercial cinemas, but many celebrated films from past decades have rarely been shown on a big screen since their original release. A free screening would give residents a rare opportunity to see these masterpieces as they were meant to be seen.
+
+Furthermore, classic films suit a library's educational mission. Screenings could be accompanied by short introductions or discussions about the film's history and influence, helping audiences appreciate cinema as an art form. This would make the movie nights more meaningful than simply showing popular entertainment.
+
+Admittedly, recent films might attract larger audiences, especially young people. However, the library could choose classics that appeal to all ages, such as famous comedies and adventure films, and promote them through schools and social media.
+
+For these reasons, classic films would make the library's movie nights more distinctive and enriching.`,
+  },
+  'ws-118': {
+    choice: 1,
+    text: `In my opinion, the festival should hire several local bands and musicians (Option B).
+
+The most compelling reason is that it would support our town's own artists. Local musicians rarely have the opportunity to perform for large audiences, and the festival could give them valuable exposure and income. Spending most of the budget on a single famous headliner would send that money out of town, while our own talent is overlooked.
+
+Furthermore, several bands would offer much greater variety. Instead of one long performance in a single style, the festival could feature rock, folk, jazz and other genres throughout the day, appealing to residents of all ages and tastes. A diverse line-up would keep audiences engaged from start to finish.
+
+It is true that a well-known headliner would attract visitors from other cities. However, relying on one performer is risky; if the artist cancels or the weather is poor, the entire budget is lost. A strong line-up of local acts would also give the festival a distinctive community character that visitors may find appealing.
+
+For these reasons, investing in local musicians is the better choice for our festival.`,
+  },
+  'ws-126': {
+    choice: 0,
+    text: `I would vote for turning the empty room into a pottery studio (Option A).
+
+The main reason is that a pottery studio would offer something that is genuinely difficult to access elsewhere. Pottery wheels and kilns are expensive, bulky and require special ventilation, so very few people can practise pottery at home. By contrast, many residents already own instruments or can practise music at home or at nearby music schools.
+
+Furthermore, pottery would appeal to a wide range of people. Children, adults and seniors can all enjoy shaping clay, and it requires no previous experience. Working with one's hands is also known to be relaxing and therapeutic, offering a welcome break from screens and daily stress. Classes would create a friendly, social atmosphere in which neighbours could meet and learn together.
+
+Granted, a music room would also be valuable, especially for young musicians. However, soundproofing a room is costly, and the noise from drums might still disturb other activities in the community centre.
+
+For these reasons, a pottery studio would make the best use of this space for our community.`,
+  },
+  'ws-133': {
+    choice: 1,
+    text: `In my view, the new soccer league should be casual and focused on fun and exercise (Option B).
+
+The main reason is that a casual league would welcome far more residents. Many adults would love to play soccer but feel discouraged by the idea of competitive matches, standings and a championship, particularly if they have not played since childhood. Without the pressure of winning, beginners and experienced players alike could enjoy the game and stay active.
+
+Moreover, mixing teams each week would help participants meet new people. In a competitive league, players usually stay with the same team, often made up of friends who already know one another. Rotating teams would encourage new friendships and build a stronger sense of community among residents.
+
+A further benefit is safety. Competitive matches tend to be more aggressive, which can lead to injuries, and adults who must go to work the next day can hardly afford to be hurt playing recreational sports.
+
+Of course, some players enjoy competition. However, competitive leagues are already available in our region, whereas there are few options for casual players.
+
+For these reasons, a casual league would best serve our community.`,
+  },
+  'ws-140': {
+    choice: 1,
+    text: `I believe the main hall should host rotating exhibits that change every three months (Option B).
+
+The decisive advantage of rotating exhibits is that they give visitors a reason to return. Once residents have seen a permanent exhibit, most have little reason to come back for years. New exhibits every season, by contrast, would encourage repeat visits, increase membership sales and keep the museum lively and relevant within the community.
+
+Furthermore, rotating exhibits allow the museum to explore a wider variety of topics. Over a few years, it could cover the region's Indigenous history, immigration, local industries, sports and much more, attracting different audiences each time. The museum could also collaborate with community groups and other institutions, borrowing artifacts that it does not own.
+
+Admittedly, a carefully designed permanent exhibit would provide a comprehensive overview of the region's history. However, a smaller permanent display could still be kept in another part of the museum, while the main hall offers fresh content.
+
+For these reasons, rotating exhibits would make the museum more engaging and help it attract visitors throughout the year.`,
+  },
+  'ws-147': {
+    choice: 0,
+    text: `In my opinion, the club should organize monthly photo walks (Option A).
+
+The most important reason is that photography is learned best through practice. Members can read about camera settings and lighting at any time, but taking pictures in real situations, with changing light, moving subjects and unexpected opportunities, is what truly develops their skills. Walking together, members could also share tips on the spot and learn from one another's approaches.
+
+Moreover, photo walks would strengthen the club's sense of community. Exploring different neighbourhoods, parks and events together is enjoyable and social, and it would encourage members to discover parts of the city they might never have visited. These outings would also produce a rich collection of photographs that the club could exhibit or share online.
+
+To be fair, indoor workshops would offer structured instruction on technical topics. However, a great deal of excellent tutorial material is freely available online, and experienced members could informally share their knowledge during walks.
+
+For these reasons, monthly photo walks would provide the greatest benefit and enjoyment for club members.`,
+  },
+  'ws-150': {
+    choice: 0,
+    text: `For next season, I believe the theatre should stage a well-known musical (Option A).
+
+The main reason is financial stability. Community theatres depend heavily on ticket sales to cover costs such as hall rental, costumes and sets. A popular musical with familiar songs would attract large audiences, including people who rarely attend live theatre, and the profits could fund future productions, possibly including original works.
+
+In addition, a well-known musical would help the group grow. Musicals require singers, dancers, musicians and backstage volunteers, so many community members would have the chance to participate. A successful, high-profile production would also attract new members and supporters for years to come.
+
+Admittedly, an original play would support local talent and offer something fresh. However, original works are risky, since audiences are often reluctant to buy tickets for an unknown story. The theatre could instead hold a staged reading of the local writer's play during the season, giving it exposure without risking the main production.
+
+For these reasons, a well-known musical is the wiser choice for our theatre.`,
+  },
+  'ws-171': {
+    choice: 0,
+    text: `I would vote for installing a modern light sculpture in the main square (Option A).
+
+The most compelling reason is that a light sculpture would bring the square to life, especially in the evenings. At present, the square is quiet after dark, and few people choose to spend time there. A sculpture that changes colour at night would attract residents and visitors, become a popular spot for photos and encourage people to visit nearby restaurants and shops.
+
+In addition, a modern artwork would reflect the city's present and future. It would present our city as creative and forward-looking, which could help attract tourists, young professionals and new businesses. Photos shared on social media would also provide free promotion for the city.
+
+Admittedly, a bronze monument would honour the city's founders and history. However, local history can be celebrated in other meaningful ways, such as through museums, plaques and heritage tours. Moreover, traditional monuments often receive little attention once they have been installed.
+
+For these reasons, a light sculpture would make the main square more vibrant and appealing for everyone.`,
+  },
 };
