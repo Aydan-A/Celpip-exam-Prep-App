@@ -5,6 +5,8 @@
 // `title`, a `topic` and the two `options` (A, B). The task `filter` lists them.
 // `sample` is a model response written to the CLB 10–12 standard (not an
 // official CELPIP answer); `tips` and `sampleNotes` are task-specific.
+import { WRITING_SURVEY } from './banks/writing-survey.js';
+
 export const writing = {
   id: 'writing',
   name: 'Writing',
@@ -1538,6 +1540,7 @@ Therefore, I am convinced that flexible hours would yield the greatest benefit f
             'Focus on improving and upgrading existing products, enhancing their features and performance to maintain a competitive edge.',
           ],
         },
+        ...WRITING_SURVEY.map((q, i) => ({ id: `ws-${String(i + 90).padStart(3, '0')}`, ...q })),
       ],
     },
   ],
