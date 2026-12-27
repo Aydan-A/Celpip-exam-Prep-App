@@ -13,5 +13,5 @@ app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
-  console.log(`CELPIP Prep running at http://localhost:${port}`);
+  console.log(`Self-Study-Celpip running at http://localhost:${port}`);
 });

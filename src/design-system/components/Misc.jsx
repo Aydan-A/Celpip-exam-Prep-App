@@ -22,9 +22,9 @@ export function Logo({ size = 30, showName = true, nameSize = 15.5, nameClassNam
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
       <div style={{ width: size, height: size, borderRadius: radius.md, background: color.primary, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}>
-        <span style={{ fontFamily: font.mono, fontWeight: fontWeight.bold, fontSize: Math.round(size * 0.4), color: '#fff', letterSpacing: '-0.5px' }}>CP</span>
+        <span style={{ fontFamily: font.mono, fontWeight: fontWeight.bold, fontSize: Math.round(size * 0.4), color: '#fff', letterSpacing: '-0.5px' }}>SC</span>
       </div>
-      {showName && <div className={nameClassName} style={{ fontSize: nameSize, fontWeight: fontWeight.bold, letterSpacing: '-0.2px' }}>CELPIP Prep</div>}
+      {showName && <div className={nameClassName} style={{ fontSize: nameSize, fontWeight: fontWeight.bold, letterSpacing: '-0.2px' }}>Self-Study-Celpip</div>}
     </div>
   );
 }
