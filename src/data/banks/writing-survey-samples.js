@@ -622,4 +622,334 @@ Admittedly, reminder messages are a friendlier approach. However, many customers
 
 For these reasons, I believe a deposit is the most effective way to protect the restaurant and its customers.`,
   },
+
+  // ---------- Environment & Nature ----------
+  'ws-030': {
+    choice: 1,
+    text: `In my view, the company should begin by implementing energy-saving technologies such as smart thermostats and LED lighting (Option B).
+
+The most convincing argument is the speed and certainty of the return. LED bulbs use a fraction of the electricity of conventional lighting, and smart thermostats automatically lower heating and cooling when buildings are empty, for instance overnight and at weekends. These upgrades are relatively inexpensive, can be installed within weeks and typically pay for themselves in a year or two.
+
+Furthermore, reducing consumption is the logical first step in any sustainability plan. Generating clean energy is admirable, but there is little sense in producing solar power only to waste it in poorly managed buildings. Once the company uses energy efficiently, it will need far fewer panels should it decide to install them later.
+
+Granted, solar panels would visibly demonstrate the company's commitment to clean energy. They do, however, require a substantial upfront investment, and their output in our climate drops considerably during the long winter months.
+
+Taking everything into account, energy-saving technology offers the quickest, most reliable route to lower costs and a smaller environmental footprint.`,
+  },
+  'ws-038': {
+    choice: 0,
+    text: `I would strongly recommend that the company focus on eliminating single-use plastics (Option A).
+
+First and foremost, this strategy tackles the problem directly. Plastic cups, cutlery and packaging pollute oceans and landfills for centuries, and every item the company stops using is a tangible reduction in waste. Carbon offsets, by contrast, allow a company to keep polluting while paying others to compensate, and some offset projects have been criticized for delivering far smaller benefits than they promise.
+
+Beyond that, a plastic-free initiative involves employees and customers personally. When staff bring reusable mugs and customers receive products in recyclable packaging, everyone becomes part of the effort. This visible change can shape habits beyond the workplace and enhance the company's reputation as a genuinely responsible business.
+
+It is true that offset programs address climate change on a global scale. Yet a company's credibility depends on reducing its own impact before purchasing credits elsewhere. Offsets could perhaps be considered later, once internal improvements have been made.
+
+For these reasons, I believe eliminating single-use plastics is the more honest and effective path to sustainability.`,
+  },
+  'ws-044': {
+    choice: 1,
+    text: `In my opinion, the city should focus on improving energy efficiency in buildings (Option B).
+
+The fundamental reason is that the cleanest energy is the energy we never use. In our cold climate, a large proportion of the city's emissions comes from heating poorly insulated homes and offices, where heat escapes through old windows, walls and roofs. Upgrading insulation and heating systems would cut this waste dramatically and lower residents' utility bills at the same time.
+
+Moreover, efficiency projects deliver results quickly and create local jobs. Retrofitting can begin immediately in thousands of buildings, employing local contractors and electricians, whereas wind and solar facilities can take years to plan, approve and construct. Air quality would therefore improve much sooner.
+
+Some may argue that renewable power is essential for a carbon-free future, and I do not dispute this. However, if the city builds new facilities while buildings continue to waste energy, it will need far more capacity than necessary. Efficiency should come first, with renewables following once demand has been reduced.
+
+Ultimately, improving building efficiency offers the most immediate and cost-effective way to reduce the city's carbon footprint.`,
+  },
+  'ws-053': {
+    choice: 1,
+    text: `I would encourage the city to offer incentives for residents who recycle (Option B).
+
+My main reason is that positive motivation tends to work better than compulsion. When residents receive a discount on their utility bills or vouchers for local businesses, recycling becomes a rewarding habit rather than an obligation. People are far more likely to sort their waste carefully when they can see a direct benefit, and this enthusiasm encourages neighbours to follow suit.
+
+Furthermore, mandatory recycling would be difficult and costly to enforce. The city would need inspectors to check bins and issue fines, which would create resentment and consume funds that could be spent on better recycling facilities. Some residents might even respond by placing recyclables in the general waste to avoid penalties for sorting mistakes.
+
+Supporters of a mandatory program might argue that it would guarantee participation. Still, rules without public support rarely achieve lasting results. Incentives, combined with clear education campaigns, would build genuine commitment instead.
+
+For these reasons, I am confident that rewarding residents is the most effective way to increase recycling and promote sustainability.`,
+  },
+  'ws-055': {
+    choice: 0,
+    text: `For our school's environmental initiative, I would choose to start a garden and composting program (Option A).
+
+The greatest strength of this program is that students learn by doing. Planting seeds, tending vegetables and watching food scraps turn into rich compost show children the natural cycle in a way that no textbook can. This hands-on experience makes concepts such as soil health, waste reduction and sustainable farming genuinely memorable.
+
+In addition, a garden can be integrated into almost every subject. Science classes could study plant growth, mathematics students could measure plots and track harvests, and the produce could even be used in cooking lessons or donated to local food banks. Students would also gain a deeper appreciation of where their food comes from.
+
+To be fair, a recycling program would reduce the school's waste more directly. However, many students already recycle at home, so it would add little that is new. A garden, on the other hand, would inspire curiosity and responsibility, and composting itself would reduce food waste significantly.
+
+Therefore, I believe a garden and composting program would have the most lasting educational impact.`,
+  },
+  'ws-073': {
+    choice: 1,
+    text: `In my view, the city should develop a series of smaller community gardens and green spaces throughout the city (Option B).
+
+The decisive factor is accessibility. A single large park, however impressive, would only be within walking distance of the residents who live nearby. Seniors, parents with small children and people without cars would struggle to reach it regularly. Smaller spaces spread across many neighbourhoods would bring nature within a few minutes' walk of almost everyone.
+
+Moreover, local green spaces strengthen communities. Residents who share a neighbourhood garden meet one another, cooperate on planting and take pride in caring for their surroundings. These everyday encounters build relationships that a large park, where most visitors are strangers, rarely encourages.
+
+Granted, a central park could offer sports facilities and space for large gatherings. Nevertheless, our city already has several sports fields, and many neighbourhoods have no green space at all. Spreading the investment would address this inequality far more effectively.
+
+In conclusion, a network of smaller green spaces would ensure that every resident, not only those living downtown, can enjoy the benefits of nature.`,
+  },
+  'ws-086': {
+    choice: 1,
+    text: `In my opinion, the city should invest in green energy projects such as solar and wind (Option B).
+
+The most compelling reason is the scale of the impact. Burning fossil fuels for electricity is one of the largest sources of greenhouse gas emissions, so replacing them with renewable energy would reduce the city's carbon footprint far more than improved recycling ever could. Recycling, while worthwhile, deals with only a small proportion of total emissions.
+
+Furthermore, renewable energy is a long-term investment that pays for itself. Once solar panels and wind turbines are installed, the sun and wind are free, which would protect residents from rising energy prices for decades. These projects would also create skilled jobs and attract environmentally conscious businesses to the city.
+
+Of course, recycling and waste reduction remain important, and I would not suggest abandoning them. However, existing recycling programs can continue with modest funding, whereas clean energy requires the kind of major investment that only a dedicated initiative can provide.
+
+For these reasons, I firmly believe green energy is the most meaningful way for our city to address climate change.`,
+  },
+  'ws-165': {
+    choice: 1,
+    text: `I would prefer the city to reward recycling with points that can be used at local businesses (Option B).
+
+The main advantage of this program is that it would support our local economy. Every time residents redeemed their points at neighbourhood shops and restaurants, money would flow back into small businesses that have struggled in recent years. In this way, a single program would benefit both the environment and the community.
+
+Furthermore, points could be more motivating than small cash refunds. A few cents per bottle hardly feels worth the effort, whereas collecting points towards a free coffee or a restaurant discount creates a sense of achievement and encourages people to keep recycling regularly. Many popular loyalty programs work precisely this way.
+
+Some might object that cash is simpler and can be spent anywhere. That is true, but it would also do nothing to strengthen local businesses, and many people would barely notice a modest cash refund. The city could also allow residents to donate their points to local charities.
+
+Overall, a points system would encourage recycling while also giving our community a valuable economic boost.`,
+  },
+  'ws-175': {
+    choice: 1,
+    text: `In my view, the city should install floating barriers in the river (Option B).
+
+The key advantage of barriers is that they work continuously. Plastic enters the river every day, from storm drains, littering and strong winds, and floating barriers would capture it around the clock, before it ever reaches the lake. Drones, by contrast, can only map garbage; collection would still depend on volunteer teams who may be available only on weekends.
+
+Moreover, barriers are a proven, low-maintenance solution. Similar systems have been used successfully in cities around the world, and once installed, they simply require regular emptying. Relying on volunteers, however dedicated, is unpredictable, since enthusiasm often fades after the first few months.
+
+It is true that drones represent exciting new technology and could locate waste in hard-to-reach areas. Nonetheless, the main goal is to stop plastic from reaching the lake, and barriers address this far more directly. Drones could perhaps be added later to support the barriers.
+
+All things considered, floating barriers offer a reliable and long-lasting way to keep our river and lake clean.`,
+  },
+  'ws-178': {
+    choice: 1,
+    text: `I firmly believe the research budget should be spent on solving problems on Earth (Option B).
+
+My first and most important reason is urgency. Climate change is already causing floods, wildfires and droughts that affect millions of people, including many Canadians. Research into cleaner energy, sustainable agriculture and pollution control could save lives and protect communities within years, whereas a colony on Mars remains, at best, a distant possibility.
+
+Secondly, it makes little sense to plan an escape to another planet while neglecting our own. Mars has no breathable air, extreme temperatures and dangerous radiation; even a severely damaged Earth would remain far more hospitable. Preserving the planet we already have is surely the most realistic way to secure humanity's future.
+
+Supporters of Mars research may point out that space exploration often leads to unexpected technological breakthroughs. This is a fair point, but focused research on Earth's problems can generate innovations just as valuable, and with far more immediate benefits.
+
+For these reasons, I am convinced that investing in our own planet is the wiser and more responsible choice.`,
+  },
+  'ws-179': {
+    choice: 0,
+    text: `In my opinion, the council should fund the protection and restoration of coastal ecosystems (Option A).
+
+The most compelling reason is that these ecosystems are under immediate threat. Wetlands and kelp forests are disappearing because of pollution, development and rising temperatures, and once destroyed, they can take decades to recover, if they recover at all. Acting now would protect habitats that countless species of fish, birds and marine mammals depend on.
+
+Furthermore, healthy coastal ecosystems directly benefit Canadians. They support the fishing industry and coastal communities, filter pollutants from the water and protect shorelines from storms and erosion. Kelp forests and wetlands also absorb significant amounts of carbon, helping to combat climate change.
+
+Granted, deep-sea technology could lead to fascinating discoveries about the ocean floor. However, exploration can be postponed without serious consequences, whereas the loss of coastal ecosystems cannot easily be reversed. Underwater robots will still be available in ten years; a vanished kelp forest may not.
+
+For these reasons, I firmly believe that protecting coastal ecosystems is the most urgent and valuable use of this funding.`,
+  },
+  'ws-183': {
+    choice: 1,
+    text: `In my view, the town should build wind turbines on the hills outside town (Option B).
+
+The deciding factor is reliability throughout the year. Since our town's main goal is to reduce electricity costs, we need a source that produces energy when we need it most. In winter, when days are short and demand for heating and lighting is highest, solar panels produce very little power. Wind, on the other hand, is often strongest during the colder months.
+
+Moreover, the turbines would generate more energy overall, which means a faster return on the investment and greater savings for residents. Any surplus electricity could even be sold to the provincial grid, creating additional income for the town.
+
+I understand that some residents are concerned about noise and the change to the landscape. However, the turbines would be located on hills outside town, well away from most homes, and modern turbines are considerably quieter than older models. Many communities have also found that people quickly grow accustomed to them.
+
+All in all, wind turbines would provide more dependable energy and greater savings for our town.`,
+  },
+  'ws-185': {
+    choice: 0,
+    text: `I would vote for creating community gardens in our parks (Option A).
+
+The main reason is that community gardens offer benefits that go far beyond food production. They give residents a chance to spend time outdoors, get gentle exercise and meet their neighbours, which is especially valuable for seniors and newcomers who may feel isolated. A vertical farm, however efficient, would be operated by a company, so residents would simply remain customers.
+
+In addition, gardens are inexpensive to create and maintain. They require little more than soil, water and volunteers, whereas an indoor vertical farm involves expensive buildings, lighting and climate control, which consume a great deal of energy. The city could open dozens of gardens for the cost of one high-tech facility.
+
+To be fair, a vertical farm would produce more vegetables throughout the year, including in winter. Yet the goal of increasing local food production can also be met by gardens, and they teach residents, particularly children, valuable skills about growing their own food.
+
+For these reasons, community gardens would deliver the greatest overall benefit to our city.`,
+  },
+  'ws-188': {
+    choice: 1,
+    text: `In my opinion, the city should use the grant to plant thousands of trees and create green spaces (Option B).
+
+The greatest advantage of this project is that it offers multiple benefits at once. Trees absorb carbon dioxide, but they also cool streets during increasingly frequent summer heatwaves, filter air pollution and absorb rainwater that would otherwise flood streets and basements. No other investment addresses so many climate-related problems simultaneously.
+
+Furthermore, green spaces improve residents' daily lives. Shaded streets and parks encourage people to walk and cycle, and research has repeatedly linked access to nature with better mental and physical health. Neighbourhoods with more trees are also more attractive places to live, which can raise property values.
+
+Admittedly, solar panels on public buildings would reduce emissions and save the city money on electricity. However, energy upgrades could be financed through other programs and gradually pay for themselves, whereas large-scale tree planting rarely receives funding without a grant such as this one.
+
+Therefore, investing in trees and green spaces is the most valuable way to fight climate change and improve life in our city.`,
+  },
+
+  // ---------- Technology & Online ----------
+  'ws-048': {
+    choice: 0,
+    text: `I would recommend that the school provide every student with a tablet or laptop (Option A).
+
+The primary reason is equal access to learning. Today, research, assignments and even textbooks are increasingly online, yet many families cannot afford a device for each child. Students without a computer at home fall behind their classmates through no fault of their own. Providing devices to everyone would ensure that all students have the same opportunities.
+
+Moreover, personal devices allow students to learn at their own pace. They can revisit lessons, practise skills with educational apps and complete projects independently, both at school and at home. These experiences also develop digital skills that are essential in almost every career today.
+
+Granted, interactive whiteboards and projectors can make lessons more engaging. Still, they are controlled mainly by the teacher, so students remain passive observers for much of the time. Many classrooms also already have basic projectors, so the improvement would be relatively modest.
+
+In short, giving each student a device would have the greatest and most equitable impact on learning.`,
+  },
+  'ws-065': {
+    choice: 1,
+    text: `Of the two tools, I would choose a project management tool with integrated communication features (Option B).
+
+The decisive advantage is organization. A messaging app allows quick conversations, but important decisions and files are easily buried under hundreds of messages, so employees waste time scrolling to find what was agreed. A project management tool links each discussion to a specific task, deadline and person responsible, so information remains clear and easy to locate.
+
+What is more, this tool would help managers and teams track progress. Everyone could see at a glance which tasks are complete, which are delayed and where help is needed, reducing the need for frequent status meetings. This transparency would streamline workflows far more effectively than instant messaging alone.
+
+Messaging apps are undoubtedly faster for casual exchanges. However, most project management tools now include chat features as well, so employees would still be able to communicate in real time when necessary.
+
+Overall, a project management tool would improve both collaboration and efficiency, making it the better long-term investment for our company.`,
+  },
+  'ws-074': {
+    choice: 1,
+    text: `I believe the company should introduce a company-wide messaging platform (Option B).
+
+The most important benefit is speed. Newsletters and email updates are one-way communication; employees receive information but cannot easily respond or discuss it. A messaging platform would allow colleagues to ask questions, share updates and solve problems within minutes rather than waiting days for email replies.
+
+Moreover, a shared platform would break down barriers between departments. At present, teams often work in isolation and only discover overlapping projects by chance. Open channels organized by topic would allow employees from different departments to collaborate naturally and learn from one another's work, which is exactly what our communication strategy needs.
+
+Admittedly, newsletters are a useful way to share important announcements, and some employees may find constant messages distracting. However, the platform itself could include an announcements channel, and notification settings can be adjusted so that employees are not overwhelmed.
+
+For these reasons, a messaging platform would improve both internal communication and teamwork far more than newsletters alone.`,
+  },
+  'ws-089': {
+    choice: 0,
+    text: `In my view, the company should invest in research and development for new products (Option A).
+
+The most persuasive reason is that innovation is what keeps a company relevant in the long term. Markets change rapidly, and products that are popular today may become obsolete within a few years. Companies that only refine existing products risk being overtaken by competitors who introduce something genuinely new, as has happened to many once-dominant brands.
+
+In addition, new products open up new markets and revenue streams. By developing solutions to customer needs that are not yet met, the company could attract entirely new groups of customers instead of competing for the same ones. This diversification would also make the business more resilient if demand for its current products declines.
+
+It is true that upgrading existing products carries less risk and delivers quicker results. Nevertheless, incremental improvements can only extend a product's life for so long. A balanced approach might reserve some resources for upgrades, but the main focus should be on creating the products of the future.
+
+Therefore, I firmly believe that investing in research and development is essential for sustained growth.`,
+  },
+  'ws-094': {
+    choice: 1,
+    text: `In my opinion, the company should keep the AI reply feature turned off (Option B).
+
+My main concern is the quality of our communication. Emails to clients and colleagues often require careful wording, an awareness of context and a personal touch. Suggested replies, however convenient, tend to be generic and may even misunderstand the original message. If employees grow accustomed to clicking "send" without reading carefully, mistakes and misunderstandings could easily damage professional relationships.
+
+Furthermore, relying on automated replies could weaken employees' own communication skills. Writing a thoughtful response encourages staff to consider the issue properly, whereas one-click answers make it tempting to respond automatically without really engaging with the problem.
+
+Supporters argue that the feature would save time on routine messages, and that is a fair point. Yet typing a short reply such as "Thank you, I will look into it" takes only a few seconds, so the time saved would be minimal compared with the potential risks.
+
+For these reasons, I believe the company should keep this feature switched off, at least until it can be shown to be reliable.`,
+  },
+  'ws-104': {
+    choice: 1,
+    text: `In my view, the streaming service should release one new episode every week (Option B).
+
+The most compelling reason is that a weekly release keeps the show in the conversation for longer. When all episodes appear on the same day, many viewers finish the series within a weekend, and public interest fades almost immediately. Releasing episodes over ten weeks, by contrast, gives audiences time to discuss each episode, speculate about what will happen next and recommend the show to friends.
+
+Furthermore, weekly releases help subscribers stay on the platform. Viewers who are following a series are less likely to cancel their subscription in the middle of a season, which benefits the company financially and allows it to keep producing high-quality Canadian content.
+
+I acknowledge that some viewers enjoy watching an entire season at once. However, they could simply wait until all episodes have been released and then watch them together, so the weekly approach would not prevent them from enjoying the series in their preferred way.
+
+Overall, a weekly release would build excitement, strengthen the show's success and benefit both viewers and the service.`,
+  },
+  'ws-113': {
+    choice: 1,
+    text: `I believe the app should turn autoplay off by default (Option B).
+
+My foremost reason is that people should make conscious choices about how they spend their time. Autoplay is designed to keep users watching, and many people find themselves losing an hour or more to videos they never intended to see. Turning it off would give users a natural pause at the end of each video, allowing them to decide whether they really want to continue.
+
+This is particularly important for children and teenagers. Parents frequently struggle to limit their children's screen time, and an endless stream of videos makes it considerably harder. Excessive screen time has been linked to poor sleep and reduced concentration, so a simple default setting could make a real difference to young users' well-being.
+
+Some users enjoy autoplay because it is convenient, and their preference deserves respect. Fortunately, changing the setting takes only a few seconds, so anyone who wants autoplay could easily turn it back on.
+
+In short, turning autoplay off by default would protect users without taking away anyone's freedom of choice.`,
+  },
+  'ws-121': {
+    choice: 1,
+    text: `In my opinion, the website should keep manual tagging by users (Option B).
+
+The fundamental issue is privacy. Automatic face recognition would identify people in photos without their consent, including those who have never joined the website. Someone who appears in the background of a stranger's picture could suddenly be linked to their name and location, which raises serious concerns about safety and surveillance. Facial data, once collected, could also be misused or stolen in a security breach.
+
+Furthermore, manual tagging respects personal choice. Under the current system, users decide whom to tag and people can ask to have tags removed. Many individuals, such as those escaping abusive relationships, have very good reasons for not wanting their images to be easily searchable.
+
+Supporters of the new feature point out that it would save time and help users find photos of friends and family. While this is true, the convenience of a few seconds saved hardly outweighs the risks to people's privacy and security.
+
+For these reasons, I firmly believe the website should continue to rely on manual tagging.`,
+  },
+  'ws-129': {
+    choice: 1,
+    text: `I would strongly prefer that the company keep live agents as the main form of support (Option B).
+
+The most important reason is that internet problems are often complex and urgent. When a connection fails, customers may be unable to work, study or contact family, and they need a solution quickly. Chatbots handle simple questions reasonably well, but they frequently misunderstand unusual problems and respond with irrelevant answers, leaving customers more frustrated than before.
+
+Moreover, a live agent can show empathy and use judgment. A person can recognize when a customer has been charged incorrectly, offer a credit or arrange a technician visit, decisions that a chatbot is typically unable to make. For many customers, particularly seniors, speaking with a real person is also far easier than typing to a computer program.
+
+Admittedly, a 24-hour chatbot would be convenient for basic questions, such as checking a bill outside business hours. Perhaps the company could offer it as an additional option, while keeping enough live agents to avoid long waiting times.
+
+For these reasons, live agents should remain the foundation of the company's customer support.`,
+  },
+  'ws-136': {
+    choice: 1,
+    text: `In my view, read receipts should be turned off by default (Option B).
+
+The main reason is that read receipts create unnecessary pressure. When senders can see that a message has been read, they often expect an immediate reply, and the recipient may feel guilty or anxious if they need time to think or are simply busy. Messaging should fit around people's lives, not demand constant attention.
+
+Moreover, turning receipts off by default protects privacy. Many users are unaware that the feature is enabled, so they reveal information about when they are online without realizing it. A default setting should be the one that respects users' privacy, leaving them free to share more information if they wish.
+
+Some users find read receipts helpful for urgent messages, and I understand this. However, they could easily turn the feature on in their settings. For truly urgent matters, a phone call remains a far more reliable option than hoping someone sees a message.
+
+To sum up, turning read receipts off by default would reduce stress and protect privacy, while still allowing users to choose for themselves.`,
+  },
+  'ws-143': {
+    choice: 0,
+    text: `I would support requiring all users to post with their real, verified names (Option A).
+
+The primary reason is accountability. When people can hide behind nicknames, some feel free to post insults, spread rumours and attack others in ways they would never do face to face. Knowing that their real name is attached to every comment encourages people to think before they post and to express disagreement respectfully.
+
+Furthermore, verified names would help reduce false information. Our city's discussion website is a place where residents share news about local events, safety issues and council decisions. If posts come from real, identifiable residents, readers can trust the information more and false accounts spreading misleading claims would be far easier to detect.
+
+Admittedly, some people may feel uncomfortable sharing opinions publicly under their own names. However, a community website should encourage honest, constructive discussion among neighbours, and those with sensitive concerns could still contact moderators privately.
+
+For these reasons, I believe verified names would make the website a more respectful and trustworthy place for everyone.`,
+  },
+  'ws-180': {
+    choice: 1,
+    text: `Given the recent phishing attacks, I believe cybersecurity training should be offered in person (Option B).
+
+The main reason is that a live demonstration is far more memorable than online modules. When an expert shows how a convincing fake email is created and how quickly an attacker can access our systems, employees understand the danger in a way that slides and quizzes cannot convey. Online modules are often completed quickly and forgotten almost immediately.
+
+In addition, an in-person workshop allows employees to ask questions about real situations. Many staff are unsure whether a particular email is suspicious or what to do after clicking a dangerous link. Discussing these concerns with an expert would give them practical, confident answers.
+
+Granted, online training is more flexible and less disruptive. However, since several attacks have already succeeded, the company clearly needs training that actually changes behaviour. A single half-day workshop is a small price compared with the cost of another security breach.
+
+In conclusion, in-person training would prepare employees far more effectively to recognize and prevent future attacks.`,
+  },
+  'ws-182': {
+    choice: 0,
+    text: `In my view, the agency should focus its main mission on Mars (Option A).
+
+The most compelling reason is that Mars offers achievable, practical goals within a ten-year timeframe. Missions to study its soil, climate and potential water sources could reveal whether life ever existed there and lay the groundwork for future human exploration. These are concrete objectives that would produce measurable results within a decade.
+
+In addition, preparing for human visits would drive technological innovation with benefits on Earth. Developing systems to recycle water, grow food in harsh conditions and protect people from radiation could improve agriculture, medicine and environmental technology here at home.
+
+Admittedly, studying distant stars and galaxies would expand our understanding of the universe. However, powerful telescopes are already operating and producing valuable data, so deep-space research would continue even without being the agency's main focus.
+
+Furthermore, a Mars mission captures public imagination like few other projects, inspiring young people to pursue careers in science and engineering.
+
+For these reasons, I firmly believe Mars should be the agency's priority for the next ten years.`,
+  },
 };
