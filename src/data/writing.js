@@ -6,6 +6,13 @@
 // `sample` is a model response written to the CLB 10–12 standard (not an
 // official CELPIP answer); `tips` and `sampleNotes` are task-specific.
 import { WRITING_SURVEY } from './banks/writing-survey.js';
+import { SURVEY_SAMPLES } from './banks/writing-survey-samples.js';
+
+// Attaches a model answer from SURVEY_SAMPLES to a survey item that has none.
+const withSample = (item) => {
+  const s = SURVEY_SAMPLES[item.id];
+  return s && !item.sample ? { ...item, sampleChoice: s.choice, sample: s.text } : item;
+};
 
 export const writing = {
   id: 'writing',
@@ -1541,7 +1548,7 @@ Therefore, I am convinced that flexible hours would yield the greatest benefit f
           ],
         },
         ...WRITING_SURVEY.map((q, i) => ({ id: `ws-${String(i + 90).padStart(3, '0')}`, ...q })),
-      ],
+      ].map(withSample),
     },
   ],
 };
