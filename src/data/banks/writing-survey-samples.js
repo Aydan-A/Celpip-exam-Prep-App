@@ -1342,4 +1342,432 @@ Admittedly, a bronze monument would honour the city's founders and history. Howe
 
 For these reasons, a light sculpture would make the main square more vibrant and appealing for everyone.`,
   },
+
+  // ---------- Money & Shopping ----------
+  'ws-007': {
+    choice: 0,
+    text: `In my opinion, the business should focus its campaign on social media advertising (Option A).
+
+The main advantage of social media is precision. Platforms like Facebook and Instagram allow advertisers to target people by age, location and interests, so the budget is spent on reaching likely customers rather than everyone who happens to drive past a billboard. Moreover, results can be measured in real time; if an ad is not working, the team can adjust it within hours.
+
+Equally important is cost-effectiveness. A single television commercial can cost tens of thousands of dollars to produce and broadcast, whereas a social media campaign can begin with a modest budget and expand gradually as it proves successful. For a business seeking to increase both awareness and sales, this flexibility is invaluable.
+
+Granted, traditional advertising reaches a wider and more established audience. However, television viewership is steadily declining, especially among younger people, who represent the company's future customers. Social media also allows customers to share ads with friends, multiplying their reach at no extra cost.
+
+For these reasons, I believe social media advertising offers the best return on investment.`,
+  },
+  'ws-011': {
+    choice: 0,
+    text: `I would recommend switching to eco-friendly packaging made from recycled materials (Option A).
+
+The most compelling reason is the growing number of environmentally conscious consumers. Shoppers are increasingly aware of the damage caused by excessive packaging, and many actively choose brands that demonstrate environmental responsibility. Sustainable packaging would therefore attract a large and expanding group of customers, which is precisely the aim of the redesign.
+
+Furthermore, eco-friendly packaging can reduce costs and protect the company's reputation. Recycled materials are often less expensive than premium finishes, and simpler designs use less material overall. As governments introduce stricter regulations on plastic and packaging waste, the company would also be ahead of new rules rather than forced to adapt later.
+
+Granted, luxurious packaging could appeal to high-end customers who value appearance. However, this market is relatively small, and elaborate packaging is usually thrown away immediately. Eco-friendly packaging can still look attractive and modern with thoughtful design.
+
+For these reasons, I am convinced that eco-friendly packaging would appeal to more customers and strengthen the brand in the long term.`,
+  },
+  'ws-015': {
+    choice: 1,
+    text: `In my view, the company should introduce an affordable, mass-market product (Option B).
+
+The primary reason is the size of the potential market. A product designed for a broad audience can be sold to millions of customers, generating high sales volume and steady revenue. Luxury products, by contrast, depend on a small group of affluent buyers, who are often loyal to established premium brands and difficult to win over.
+
+Moreover, an affordable product is more resilient during economic downturns. When the economy slows, consumers cut back on luxuries first, but they continue to buy reasonably priced products that meet their everyday needs. A mass-market product would therefore provide the company with more stable income over time.
+
+Admittedly, luxury products offer higher profit margins on each item sold. Nevertheless, high-end products require expensive materials, marketing and exclusive retail locations, which reduce those margins considerably. A successful mass-market launch could also build brand recognition that would support a premium line in the future.
+
+For these reasons, I believe an affordable product is the safer and more profitable choice.`,
+  },
+  'ws-036': {
+    choice: 1,
+    text: `I would recommend creating a boutique-style store with personalized customer service (Option B).
+
+The main reason is that a physical store must offer something that online shopping cannot. Tech-savvy shoppers can already buy almost anything from their phones without leaving home, so a high-tech store would essentially replicate the online experience. A boutique, by contrast, provides personal advice, unique products and a welcoming atmosphere, which give customers a genuine reason to visit.
+
+Furthermore, personal service builds loyalty. When staff remember regular customers' preferences, recommend suitable products and take time to help, shoppers feel valued and are likely to return and recommend the store to friends. Such relationships are far more difficult to develop through self-checkout machines and screens.
+
+Admittedly, interactive displays and self-checkout stations can make shopping faster and appeal to younger customers. However, the store could include a few practical technologies, such as mobile payment, without sacrificing its personal character.
+
+For these reasons, I am convinced that a boutique-style store would attract more loyal customers and drive stronger sales.`,
+  },
+  'ws-042': {
+    choice: 1,
+    text: `In my view, the company should develop a simple, eco-friendly product for everyday use (Option B).
+
+The decisive factor is market size and longevity. Everyday products are bought repeatedly by people of all ages and income levels, which creates consistent long-term demand. High-tech gadgets, by contrast, target a narrower group of young professionals and often become outdated within a year or two, forcing the company to invest constantly in new versions.
+
+Moreover, sustainability is no longer a niche concern. A growing number of consumers actively seek products that reduce waste and environmental harm, and they are often willing to switch brands to find them. An eco-friendly product would therefore position the company in a rapidly expanding market while building a positive reputation.
+
+Admittedly, a cutting-edge gadget could generate excitement and media attention. However, the technology market is fiercely competitive and dominated by large companies with enormous research budgets. A practical, sustainable product would face less competition and carry far lower development risk.
+
+For these reasons, I believe the eco-friendly product offers the stronger and more sustainable opportunity.`,
+  },
+  'ws-052': {
+    choice: 0,
+    text: `In my opinion, the company should implement a points-based loyalty system (Option A).
+
+The main advantage of a points system is that it rewards every purchase. Each time customers shop, they see their points accumulate, which creates a sense of progress and encourages them to return rather than shop elsewhere. This continuous motivation is precisely what increases repeat business.
+
+Furthermore, a points program is inclusive and easy to understand. All customers, whether they spend a little or a lot, can participate and benefit. A membership program, on the other hand, may appeal mainly to frequent, high-spending shoppers, especially if it requires a fee, which could leave occasional customers feeling excluded.
+
+A points system also gives the company valuable information about shopping habits, which can be used to offer personalized rewards and promotions.
+
+Admittedly, exclusive discounts, early access to sales and special events can make members feel special. However, these perks could easily be added as bonus rewards for customers who reach higher point levels.
+
+Overall, a points-based system would engage the widest range of customers and build lasting loyalty.`,
+  },
+  'ws-060': {
+    choice: 0,
+    text: `In my view, the company should open its new store in a major shopping mall (Option A).
+
+The most compelling reason is the high and reliable foot traffic. Thousands of shoppers visit large malls every day, many without a specific destination in mind, so a new store would benefit from customers who simply walk past and decide to look inside. Building this kind of visibility in a new neighbourhood could take years and an expensive marketing campaign.
+
+Moreover, malls offer practical advantages that support steady sales throughout the year. Ample parking, public transit connections and indoor shopping protected from rain and snow attract customers in all seasons. The presence of well-known stores nearby also gives shoppers confidence and keeps them in the area longer.
+
+Admittedly, a trendy neighbourhood could attract a younger, fashion-forward clientele and give the brand a stylish image. However, up-and-coming areas are unpredictable; some flourish, while others never develop as expected, leaving stores with few customers and high rent.
+
+For these reasons, I believe a mall location offers greater stability and a stronger return on investment.`,
+  },
+  'ws-082': {
+    choice: 0,
+    text: `I would recommend adopting a minimalist design with clear, open spaces (Option A).
+
+The most important advantage is ease of navigation. Many shoppers today are short on time and want to find what they need quickly. Wide aisles, clear signs and logically arranged sections allow customers to move through the store effortlessly, which reduces frustration and makes them more likely to return.
+
+Furthermore, an open layout is more accessible and comfortable. Customers with strollers, wheelchairs or shopping carts can move freely, and the store feels less crowded during busy periods. A clean, uncluttered environment also allows key products to stand out, so featured items attract more attention than they would among crowded displays.
+
+Granted, a boutique-style layout with more products on display could encourage browsing and impulse purchases. However, too many items in a small space can easily overwhelm shoppers, causing them to leave without buying anything. The minimalist design could still include attractive displays of new or seasonal items near the entrance.
+
+For these reasons, I believe a minimalist layout would create a more pleasant shopping experience and ultimately increase sales.`,
+  },
+  'ws-084': {
+    choice: 0,
+    text: `In my opinion, the company should rebrand with a modern, sleek design and a strong digital presence (Option A).
+
+The main reason is that the company's stated goal is to reach a broader audience. Its loyal customers already know and trust the brand, so emphasizing its history would mainly speak to people who are already buying its products. To grow, the company must attract younger consumers, who discover and research brands primarily through websites, social media and online reviews.
+
+Furthermore, a dated image can quietly undermine a company's reputation. When a brand looks old-fashioned, younger consumers may assume its products are outdated as well, even if they are excellent. A modern design would signal that the company is innovative and responsive to changing needs, making it more competitive.
+
+Granted, heritage is a valuable asset. However, a rebrand does not have to abandon it entirely; the company could mention its long history in a fresh, modern way, such as "trusted since 1965", combining credibility with innovation.
+
+For these reasons, a modern, digital-focused rebrand would best secure the company's future.`,
+  },
+  'ws-093': {
+    choice: 0,
+    text: `I believe the co-op should raise the annual membership fee and keep product prices the same (Option A).
+
+The main reason is that this plan would keep the store competitive. Many members, and even more non-members, compare prices with large supermarkets. A 5% increase on every product would make the co-op noticeably more expensive, and occasional shoppers might stop coming altogether, reducing the income the co-op needs. Stable prices, on the other hand, would protect its reputation for fair value.
+
+Moreover, a higher fee spreads the cost fairly among the people who benefit most from the co-op. An extra thirty dollars a year amounts to less than three dollars a month, which is modest compared with what a regular shopper would pay through a 5% markup on weekly groceries. For members who shop frequently, the fee increase would actually be the cheaper option.
+
+Admittedly, a higher fee might discourage some new members from joining. To address this, the co-op could offer a reduced fee for students and low-income households.
+
+For these reasons, raising the membership fee is the fairer and more sustainable solution.`,
+  },
+  'ws-103': {
+    choice: 1,
+    text: `In my view, the company should choose the plan with a higher premium and a low deductible (Option B).
+
+The most important reason is protection when an accident occurs. A $1,000 deductible may not seem significant until a driver actually needs to make a claim, at which point it can be a serious financial burden, particularly for younger employees or those with families. With a $250 deductible, an accident would be far less stressful, and employees would be able to repair their vehicles quickly and return to work.
+
+Moreover, predictable monthly costs make budgeting easier. Employees would know exactly what they pay each month, rather than facing a large and unexpected expense at the worst possible time. For many people, peace of mind is worth a slightly higher premium.
+
+Admittedly, the low-premium plan would save money each month, which might appeal to careful drivers who rarely make claims. However, even the most careful drivers can be involved in accidents caused by others or by icy winter roads.
+
+For these reasons, I believe the low-deductible plan offers better protection and security for all employees.`,
+  },
+  'ws-112': {
+    choice: 0,
+    text: `In my opinion, the bank should offer a flat monthly fee with unlimited transactions (Option A).
+
+The main advantage of a flat fee is predictability. Customers would know exactly what they pay each month, regardless of how often they use their accounts. With a per-transaction charge, costs could rise unexpectedly; a family that makes forty debit purchases and bill payments in a month would pay $40, far more than the $15 flat fee.
+
+Furthermore, per-transaction fees discourage people from managing their money sensibly. Customers might avoid transferring money to savings or paying bills separately simply to save a dollar, and some might switch to cash, which is less secure and harder to track. Unlimited transactions allow customers to use their accounts freely and conveniently.
+
+Admittedly, customers who make very few transactions would pay less under the second plan. However, most people today rely heavily on debit cards and online payments, so the flat fee would be more economical for the majority.
+
+For these reasons, a flat monthly fee is the fairer and more practical option for most customers.`,
+  },
+  'ws-120': {
+    choice: 0,
+    text: `I believe the store should continue offering cash refunds within 30 days (Option A).
+
+The most compelling reason is that customers value flexibility with their own money. When an item does not fit or turns out to be faulty, shoppers want their money back so they can spend it wherever they choose. Store credit forces them to return to the same store, even if it does not sell what they need, and credit notes are easily forgotten or lost.
+
+Furthermore, a generous cash refund policy builds trust. Customers are more willing to try new styles or buy gifts when they know they can get their money back if things do not work out. This confidence encourages more purchases and keeps customers loyal, which may well outweigh the losses the store hopes to avoid.
+
+Admittedly, a 60-day return period would give customers more time to decide. However, 30 days is ample for most people to try on clothing and decide whether to keep it, so the extra time would offer little real benefit.
+
+For these reasons, cash refunds are the fairer and more customer-friendly policy.`,
+  },
+  'ws-128': {
+    choice: 0,
+    text: `In my view, the supermarket should offer everyday low prices (Option A).
+
+The main advantage is simplicity and fairness. With steady low prices, every shopper pays the same reasonable amount, whenever they shop. Weekly sales, by contrast, mainly reward customers who have the time to study flyers, compare deals and adjust their shopping around promotions. Busy parents, seniors and those who cannot easily travel to the store when sales occur often end up paying the higher regular prices.
+
+Moreover, stable prices make budgeting easier. Families on tight budgets need to know how much their groceries will cost each week. Prices that rise and fall with promotions make planning difficult and can encourage people to buy products they do not need simply because they are on sale, which often leads to food waste.
+
+Admittedly, large discounts can be exciting and allow shoppers to save significantly on certain items. However, these savings are usually offset by higher prices on everything else, so the overall benefit is often smaller than it appears.
+
+For these reasons, everyday low prices would be the most honest and convenient option for shoppers.`,
+  },
+  'ws-135': {
+    choice: 0,
+    text: `I would prefer the pharmacy to offer weekly discounts to members (Option A).
+
+The main reason is that discounts provide immediate, tangible savings. Customers can see the reduced price at the till and benefit straight away, rather than waiting months to collect enough points for a reward. For people buying medication or everyday essentials on a limited budget, saving money today is far more valuable than a future reward.
+
+Furthermore, weekly discounts are simpler to understand. Points programs often have complicated rules, expiry dates and conversion rates, and many customers never redeem their points at all. With discounts, there is nothing to calculate or track; members simply enjoy lower prices.
+
+Admittedly, a points program could encourage customers to shop more regularly in order to reach larger rewards. However, a pharmacy is not a place where people should be encouraged to buy more than they need. Weekly discounts on selected products would still give customers a good reason to return.
+
+For these reasons, weekly discounts would offer members clearer and more immediate benefits.`,
+  },
+  'ws-142': {
+    choice: 1,
+    text: `In my opinion, the online grocery store should charge a fee for each delivery (Option B).
+
+The main reason is that a per-delivery fee is fairer for occasional customers. Many people use grocery delivery only from time to time, for instance when they are ill, during a snowstorm or after an especially busy week. For these customers, a $12 monthly membership would be a waste of money, as they might order only once or twice. Paying $5 per delivery means that they pay only for what they actually use.
+
+Moreover, a per-delivery fee requires no long-term commitment. Customers would not need to remember to cancel a subscription or worry about being charged for months in which they do not order. This flexibility would also make it easier for new customers to try the service.
+
+Admittedly, a membership would save money for households that order groceries every week. However, such frequent users represent only a part of the customer base, and the store could offer them a discount for larger orders.
+
+For these reasons, a per-delivery fee is the simpler and more flexible option for most customers.`,
+  },
+  'ws-161': {
+    choice: 0,
+    text: `I believe the bank should keep its local branches open (Option A).
+
+The main reason is that many customers still rely on in-person service. Seniors, newcomers and people with limited digital skills often find mobile apps confusing, and some do not own a smartphone at all. Closing branches would leave these customers without the help they need to manage their finances, which could force them to depend on others or travel long distances to another branch.
+
+Furthermore, branches are essential for small businesses. Business owners frequently need to deposit cash, discuss loans or resolve complicated issues that cannot be handled easily online. A local branch where staff understand the community and its businesses provides a level of service that an app simply cannot replace.
+
+Admittedly, many customers now prefer online banking, and improving the app is important. However, the bank could continue investing in digital services gradually, perhaps by reducing branch hours rather than closing branches entirely.
+
+For these reasons, keeping local branches open would ensure that every customer can continue to access the bank's services.`,
+  },
+  'ws-162': {
+    choice: 1,
+    text: `In my opinion, the supermarket should keep more cashier-staffed checkouts (Option B).
+
+The main reason is customer experience. Self-checkout machines frequently malfunction, with messages such as "unexpected item in bagging area" forcing customers to wait for a staff member anyway. Scanning a full cart of groceries, weighing produce and bagging items oneself is tiring, especially for seniors, parents with young children and people with disabilities.
+
+Furthermore, cashiers provide a personal touch. A friendly conversation at the checkout can brighten someone's day, particularly for elderly shoppers who live alone. Cashiers can also answer questions, check prices and notice problems such as damaged products, which machines cannot do.
+
+Granted, self-checkouts may reduce waiting times for customers buying only a few items. The supermarket could therefore install a small number of them for quick purchases, while keeping most lanes staffed. This balance would satisfy both groups of customers.
+
+Moreover, keeping cashiers would protect local jobs, which matters to a neighbourhood store.
+
+For these reasons, I believe more cashier-staffed checkouts would better serve the community.`,
+  },
+  'ws-166': {
+    choice: 1,
+    text: `In my view, the mall should open at noon and stay open until 10 p.m. (Option B).
+
+The main reason is that most people shop after work. Many residents work during the day and can only visit the mall in the evening. If the mall closed at 6 p.m., they would have almost no opportunity to shop on weekdays, which would push them towards online shopping or competing stores. Staying open until 10 p.m. would allow them to shop, eat and see a movie after work.
+
+Moreover, evenings are when malls are busiest and most profitable. Restaurants, cinemas and entertainment venues depend heavily on evening customers, and closing early would significantly reduce their income. Mornings, by contrast, are usually quiet, so opening at noon would reduce costs without losing many shoppers.
+
+Admittedly, opening earlier would suit seniors and parents with young children who prefer to shop in the morning. However, the mall could open selected areas, such as the pharmacy or grocery store, earlier for these customers.
+
+For these reasons, later opening hours would better serve shoppers and businesses alike.`,
+  },
+
+  // ---------- Travel & Transport ----------
+  'ws-016': {
+    choice: 0,
+    text: `In my opinion, the tourism campaign should highlight the city's historical landmarks and cultural heritage (Option A).
+
+The main reason is distinctiveness. Many cities offer modern attractions, nightlife and entertainment, so promoting these features would make our city appear much like any other destination. Its history and heritage, on the other hand, are unique, and they give tourists a compelling reason to choose our city over competing ones.
+
+Moreover, heritage tourism appeals to a broad and valuable audience. Families, retirees and international travellers are often keen to learn about local history, and they tend to stay longer and spend more on hotels, guided tours, museums and restaurants. Cultural tourism is also less seasonal than nightlife, attracting visitors throughout the year.
+
+Granted, highlighting modern attractions could draw younger tourists looking for excitement. However, many heritage experiences can also appeal to younger visitors, such as evening walking tours, food markets in historic districts and cultural festivals.
+
+For these reasons, I believe a campaign focused on heritage would make our city stand out and attract visitors over the long term.`,
+  },
+  'ws-023': {
+    choice: 0,
+    text: `In my view, the city council should expand the subway system (Option A).
+
+The main reason is capacity. A single subway line can carry tens of thousands of passengers an hour, far more than any network of bike lanes. If the goal is to reduce traffic congestion significantly, the city needs a solution that can move large numbers of commuters quickly and reliably, and only a subway can achieve this.
+
+Moreover, a subway serves residents in all seasons and conditions. In our climate, cycling is unpleasant or even dangerous for much of the winter, so bike lanes would see little use for several months a year. Subways also serve people of all ages and abilities, including seniors and those who cannot cycle long distances.
+
+Admittedly, bike lanes are cheaper, faster to build and encourage healthy, eco-friendly travel. However, they are a complement to public transit rather than a replacement for it. The city could build bike lanes connecting to new stations, combining both approaches over time.
+
+For these reasons, I believe expanding the subway is the most effective long-term investment.`,
+  },
+  'ws-028': {
+    choice: 1,
+    text: `I would recommend that the hotel adopt a rustic, nature-inspired design with eco-friendly features (Option B).
+
+The decisive reason is differentiation. Luxurious, modern hotels with high-tech amenities are everywhere, and competing with established international chains for business travellers would be difficult and expensive. A peaceful, nature-inspired retreat would give the hotel a unique identity that sets it apart from its competitors.
+
+Moreover, demand for relaxing and sustainable travel is growing. Many tourists now seek an escape from busy city life and screens, and they are increasingly choosing accommodations that respect the environment. Eco-friendly features, such as energy-efficient heating and locally sourced materials, would attract these guests while also reducing the hotel's operating costs.
+
+Granted, business travellers and affluent guests can be a profitable market. However, business travel has declined since many meetings moved online, making this market less reliable than it once was.
+
+For these reasons, a rustic, nature-inspired theme would help the hotel attract loyal guests and stand out in a crowded market.`,
+  },
+  'ws-049': {
+    choice: 1,
+    text: `In my opinion, the city should upgrade its public transportation system (Option B).
+
+The main reason is that expanding roads rarely solves congestion for long. Experience in many cities has shown that new and wider roads quickly attract more cars, and within a few years, traffic is as heavy as before. Improving public transit, by contrast, reduces the number of vehicles on the road and offers a lasting solution as the city continues to grow.
+
+Moreover, better public transit would improve quality of life for a wider range of residents. Students, seniors and people who cannot afford a car depend on buses and trains to reach work, school and medical appointments. Frequent, reliable service would also reduce pollution and help the city meet its environmental goals.
+
+Admittedly, roads need to be maintained, and repairs to damaged streets are certainly necessary. However, basic repairs can be carried out through the regular maintenance budget, while major new funding should support the transportation system of the future.
+
+For these reasons, I believe upgrading public transit is the wiser investment for a growing city.`,
+  },
+  'ws-058': {
+    choice: 0,
+    text: `In my view, the company should encourage video conferencing and remote meetings (Option A).
+
+The most compelling reason is cost and time savings, which is precisely the aim of the new policy. Business trips involve flights, hotels, meals and, above all, many hours of employees' time spent travelling rather than working. A one-hour meeting in another city can easily consume two full days. Video calls allow the same discussion to take place without these costs.
+
+Furthermore, reducing travel benefits employees' well-being. Frequent trips disrupt family life, cause fatigue and leave employees with a backlog of work when they return. Fewer trips would allow staff to maintain a healthier work-life balance. Cutting travel would also significantly reduce the company's carbon footprint.
+
+Admittedly, in-person meetings can build stronger relationships, especially with new clients. The company could therefore reserve travel for situations in which personal contact is truly essential, such as signing major contracts or meeting partners for the first time.
+
+For these reasons, encouraging video conferencing is the smarter and more efficient policy.`,
+  },
+  'ws-070': {
+    choice: 1,
+    text: `I would recommend developing new walking and biking trails around the city (Option B).
+
+The main advantage of trails is that they offer a unique and memorable experience. Visitors can explore the city at their own pace, discovering parks, waterfronts and neighbourhoods that they would never see from a tour bus. In an age when most information is available online, a visitor centre would offer little that tourists could not find on their phones.
+
+Moreover, trails benefit residents as well as tourists. Local people would use them every day for exercise, commuting and leisure, so the investment would improve quality of life throughout the year, not only during the tourist season. Trails also encourage healthy, environmentally friendly travel, reducing traffic in the city centre.
+
+Admittedly, a visitor centre with interactive exhibits and information desks could help tourists plan their stay. However, signs and maps along the trails, along with a simple website, could provide much of the same information at a fraction of the cost.
+
+For these reasons, walking and biking trails would provide the greatest benefit for both tourists and residents.`,
+  },
+  'ws-080': {
+    choice: 1,
+    text: `In my opinion, the city should improve public transportation options (Option B).
+
+The main reason is that people need a realistic alternative before they can leave their cars at home. If buses are infrequent and slow, residents have no choice but to drive, regardless of any charges. Improving public transit would give commuters a convenient option, encouraging them to change their habits voluntarily.
+
+Furthermore, congestion charges would unfairly burden certain residents. Workers who travel at unusual hours, people with disabilities and small business owners who must make deliveries may have no alternative to driving. Charging them a fee would increase their costs without solving the underlying problem of inadequate transit.
+
+Admittedly, congestion charges can quickly reduce traffic in busy areas, and they have worked in some large cities. However, those cities already had extensive public transportation networks. Without similar systems in place, a charge would simply penalize residents.
+
+For these reasons, investing in public transportation is the fairer and more effective way to reduce congestion in our city.`,
+  },
+  'ws-095': {
+    choice: 0,
+    text: `In my view, the hotel should offer a free hot breakfast every morning (Option A).
+
+The main reason is that breakfast would benefit nearly every guest. Business travellers, families and tourists all need to eat in the morning, and a free hot breakfast saves them time and money. An airport shuttle, by contrast, would only be useful on arrival and departure days, and only for those who do not have a car or prefer other options.
+
+Moreover, breakfast creates a positive impression that influences reviews and repeat bookings. Guests often mention breakfast in online reviews, and a convenient, quality meal can make the difference between a good stay and a great one. For families with children, it is especially valuable, as finding an affordable place to eat each morning can be a challenge.
+
+Admittedly, a shuttle would be convenient for business travellers. However, since the hotel is located downtown, guests can easily reach the airport by taxi, ride-sharing services or public transit.
+
+For these reasons, I believe a free hot breakfast would attract more guests and improve their overall experience.`,
+  },
+  'ws-105': {
+    choice: 0,
+    text: `In my opinion, the city should add new bus routes to reach more neighbourhoods (Option A).
+
+The main reason is fairness. Residents of outer neighbourhoods currently have no bus service at all, which means that anyone without a car, such as students, seniors and low-income families, struggles to reach jobs, schools and medical appointments. Providing basic access for these residents is a more urgent need than shortening wait times for those who already have service.
+
+Furthermore, new routes would encourage more people to use public transit. Many residents in outer areas are forced to drive simply because there is no alternative. Once a reliable bus route is available, some would switch to transit, reducing traffic and pollution across the city.
+
+Granted, more frequent buses on existing routes would make commuting more convenient. However, a twenty-minute wait, while frustrating, is manageable, especially with real-time arrival apps. Having no service at all is a far greater hardship.
+
+For these reasons, I believe expanding coverage to new neighbourhoods would do more to improve transportation for all residents.`,
+  },
+  'ws-114': {
+    choice: 0,
+    text: `In my view, the city should keep a flat fare for every trip (Option A).
+
+The main reason is simplicity. With a flat fare, every rider knows exactly how much each trip will cost. Distance-based fares would require passengers to understand zones or calculate costs depending on where they are going, which could be confusing, especially for tourists, newcomers and occasional riders.
+
+Furthermore, distance-based fares would unfairly burden residents of the suburbs. Many people live far from downtown because housing there is more affordable, and they often have lower incomes. Raising their fares would make commuting more expensive for those who can least afford it and might encourage them to drive instead, increasing traffic and pollution.
+
+Admittedly, it may seem fairer for people taking short trips to pay less. However, public transit is a public service, and a flat fare spreads costs evenly so that everyone can access the city's jobs and services equally.
+
+For these reasons, I believe a flat fare remains the simpler and fairer option.`,
+  },
+  'ws-122': {
+    choice: 1,
+    text: `In my opinion, the new trains should have more standing room (Option B).
+
+The main reason is capacity during rush hour. This is the city's busiest line, and passengers are frequently left on platforms because trains are too full to board. Removing some seats would allow each train to carry many more people, reducing waiting times and overcrowding. Frustrated commuters who are repeatedly unable to board might otherwise give up and drive.
+
+Furthermore, most trips on a subway line are relatively short. Many passengers ride for only a few stops, so standing is not a significant inconvenience. Open spaces also make it easier for people with strollers, wheelchairs, bicycles or luggage to get on and off quickly, which helps trains keep to schedule.
+
+Admittedly, seats are important for seniors, pregnant women and people with disabilities. The trains could therefore keep clearly marked priority seats near the doors, while creating more standing room in the rest of each car.
+
+For these reasons, more standing room would allow the busiest line to serve more passengers efficiently.`,
+  },
+  'ws-130': {
+    choice: 1,
+    text: `In my view, the hotel should offer a credit to guests who skip daily cleaning (Option B).
+
+The main reason is environmental. Cleaning every room every day uses enormous amounts of water, energy and chemicals, particularly for washing towels and sheets that have been used only once. Most guests do not change their sheets daily at home, and offering cleaning on request would significantly reduce the hotel's environmental footprint.
+
+Moreover, the policy gives guests a choice. Those who want daily housekeeping can still request it, while those who prefer privacy can avoid having staff enter their room every day. The $10 credit would reward environmentally conscious guests and could be enjoyed at the hotel restaurant, which would also bring business to the hotel.
+
+Admittedly, some guests consider daily cleaning an essential part of a good hotel stay. However, since housekeeping would remain available on request, these guests would not lose anything; they would simply need to ask.
+
+For these reasons, offering a credit to guests who skip daily cleaning is a sensible policy that benefits guests, the hotel and the environment.`,
+  },
+  'ws-137': {
+    choice: 1,
+    text: `In my opinion, the city should install real-time arrival screens at more bus stops (Option B).
+
+The main reason is that screens would benefit a much larger number of passengers. Heated shelters are expensive, so only a few of the busiest stops could receive them. Screens, by contrast, could be installed at many more stops across the city, helping passengers in every neighbourhood.
+
+Moreover, real-time information would reduce the time people spend waiting in the cold. When passengers know exactly when the next bus will arrive, they can wait indoors, in a nearby shop or café, and leave just in time. They can also decide whether to take another route if a bus is delayed. This would make public transit more reliable and convenient throughout the year, not only in winter.
+
+Granted, heated shelters would provide comfort during extreme cold. However, they would protect only a limited number of passengers, and the heat often escapes through open sides.
+
+For these reasons, real-time screens would improve the experience of far more transit users.`,
+  },
+  'ws-144': {
+    choice: 1,
+    text: `In my view, the route should remain a local service (Option B).
+
+The main reason is accessibility. Many seniors, people with disabilities and parents with young children depend on buses that stop every few blocks. If the route became an express service, these passengers might have to walk long distances to the nearest major station, which could be difficult or even dangerous, particularly in winter when sidewalks are icy.
+
+Furthermore, a local service serves the whole community, not only commuters travelling downtown. Residents use the bus to reach grocery stores, medical clinics and schools along the route. An express service would skip these destinations, making everyday errands much more difficult for people who do not have cars.
+
+Granted, an express route would make trips downtown faster, which would benefit commuters. However, the city could add a few express buses during rush hour, while keeping the regular local service throughout the day.
+
+For these reasons, I believe keeping the local service is the fairer choice for all passengers.`,
+  },
+  'ws-169': {
+    choice: 0,
+    text: `In my opinion, the street should be turned into a pedestrian-only zone (Option A).
+
+The main reason is that pedestrian zones make downtown areas more attractive and lively. Benches, trees and outdoor café seating would create a pleasant space where residents and visitors could relax, meet friends and enjoy events. Many cities that have created pedestrian streets have seen more people spending time downtown, which has increased business for shops and restaurants.
+
+Furthermore, removing cars would improve safety and air quality. Pedestrians, especially children and seniors, would no longer have to worry about traffic, and the area would be quieter and less polluted. This would make downtown a healthier place to live, work and visit.
+
+I understand that business owners worry about deliveries. However, deliveries could be permitted during early-morning hours, as is done in many other cities. As for traffic on nearby streets, improved public transit and parking at the edges of the zone would help to manage it.
+
+For these reasons, I believe a pedestrian zone would make our downtown more vibrant, safe and welcoming.`,
+  },
+  'ws-181': {
+    choice: 0,
+    text: `In my view, the town should build an eco-resort near the lake (Option A).
+
+The main reason is that an eco-resort would attract visitors who stay longer and spend more. Tourists who book cabins typically stay several nights, spending money at local restaurants, shops and gas stations. A heritage centre, by contrast, is usually a short visit of an hour or two, after which tourists often continue to another destination.
+
+Moreover, outdoor tourism is growing rapidly. Many people now seek nature-based experiences such as hiking and kayaking, and our lake and surrounding landscape are our town's greatest natural assets. An eco-resort would make the most of them while respecting the environment, and it would create year-round jobs in hospitality, guiding and maintenance.
+
+Admittedly, a heritage centre would preserve the town's history and Indigenous culture, which is important. However, the resort could also include cultural elements, such as guided walks led by Indigenous guides, and a smaller heritage display could be developed later.
+
+For these reasons, an eco-resort would bring greater economic benefits to our town.`,
+  },
 };
