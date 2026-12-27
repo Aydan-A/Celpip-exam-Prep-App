@@ -11,13 +11,14 @@ import {
 } from '../data/index.js';
 import { fmtTime, clbFromPercent, clbBandInfo, CLB_BANDS } from '../lib/clb.js';
 import { sectionSummary } from '../lib/scoring.js';
-import { loadUser, saveUser, clearUser, loadScores, saveScores, loadAnswers, saveAnswers, loadProfile, saveProfile, loadVocab, saveVocab, loadExams, saveExams } from '../lib/storage.js';
+import { syncFromCloud, stopCloud, loadScores, saveScores, loadAnswers, saveAnswers, loadProfile, saveProfile, loadVocab, saveVocab, loadExams, saveExams } from '../lib/storage.js';
+import { supabase, supabaseReady } from '../lib/supabase.js';
 import { color, sectionTone } from '../design-system/index.js';
 import { startCapture, canRecord } from '../lib/recorder.js';
-import { putAudio, deleteAudio } from '../lib/audioStore.js';
+import { putAudio, deleteAudio, syncAudio, stopAudioSync } from '../lib/audioStore.js';
 
 import AppShell from '../layout/AppShell.jsx';
-import AuthScreen from '../features/auth/AuthScreen.jsx';
+import AuthScreen, { LoadingScreen } from '../features/auth/AuthScreen.jsx';
 import Dashboard from '../features/dashboard/Dashboard.jsx';
 import SectionList from '../features/practice/SectionList.jsx';
 import TaskList from '../features/practice/TaskList.jsx';
@@ -64,12 +65,14 @@ function freshTaskState(sectionId, taskIndex, mode) {
 
 function initialState() {
   return {
-    screen: 'auth',
-    authMode: 'signin',
+    screen: supabaseReady ? 'loading' : 'auth', // loading | auth | app
+    authMode: 'signin', // signin | signup | forgot | newPassword
     authEmail: '',
     authPassword: '',
     authName: '',
     authError: '',
+    authInfo: '', // success message (confirmation / reset email sent)
+    authBusy: false,
     user: null,
     // dashboard | sectionList | taskList | task | videoMock | examIntro | report | profile | answers
     view: 'dashboard',
@@ -122,12 +125,25 @@ export default function App() {
 
   // ---- lifecycle ----
   useEffect(() => {
-    const savedUser = loadUser();
-    if (savedUser && savedUser.email) {
-      setState({ screen: 'app', user: withProfile(savedUser.email), scores: loadScores(savedUser.email), answers: loadAnswers(savedUser.email), vocab: loadVocab(savedUser.email), exams: loadExams(savedUser.email) });
+    let subscription = null;
+    if (supabase) {
+      // A password-reset link opens the app with type=recovery in the URL; it
+      // signs the user in, but they must set a new password first.
+      const recovering = window.location.hash.includes('type=recovery');
+      supabase.auth.getSession().then(({ data }) => {
+        if (recovering) setState({ screen: 'auth', authMode: 'newPassword' });
+        else if (data.session) enterApp(data.session.user);
+        else setState({ screen: 'auth' });
+      });
+      subscription = supabase.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') setState({ screen: 'auth', authMode: 'newPassword', authError: '', authInfo: '' });
+      }).data.subscription;
     }
     const interval = setInterval(() => tick(), 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (subscription) subscription.unsubscribe();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -188,28 +204,85 @@ export default function App() {
 
   // ---------- AUTH ----------
   function setAuthMode(mode) {
-    setState({ authMode: mode, authError: '' });
+    setState({ authMode: mode, authError: '', authInfo: '' });
   }
-  function submitAuth() {
+  // Signed in (Supabase user): bring the user's data down from the cloud (or
+  // up, if it only exists in this browser so far), then open the app.
+  async function enterApp(user) {
+    const email = user.email.toLowerCase();
+    setState({ screen: 'loading' });
+    try {
+      await syncFromCloud(user.id, email);
+    } catch (err) {
+      console.warn('Could not load cloud data, using this browser\'s copy', err);
+    }
+    const metaName = user.user_metadata && user.user_metadata.name;
+    if (metaName && !loadProfile(email).name) saveProfile(email, { ...loadProfile(email), name: metaName });
+    const answers = loadAnswers(email);
+    syncAudio(user.id, answers.map((a) => a.id)).catch(() => {});
+    setState({ screen: 'app', user: withProfile(email), scores: loadScores(email), answers, vocab: loadVocab(email), exams: loadExams(email), authPassword: '', authError: '', authInfo: '', authBusy: false });
+  }
+  async function submitAuth() {
     const s = stateRef.current;
-    const email = s.authEmail.trim();
+    if (s.authBusy) return;
+    if (!supabase) {
+      setState({ authError: 'Sign-in is not set up yet: the Supabase keys are missing from .env.' });
+      return;
+    }
+    const mode = s.authMode;
+    const email = s.authEmail.trim().toLowerCase();
     const pw = s.authPassword;
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
+    const name = s.authName.trim();
+    if (mode !== 'newPassword' && !/^\S+@\S+\.\S+$/.test(email)) {
       setState({ authError: 'Enter a valid email address.' });
       return;
     }
-    if (pw.length < 6) {
+    if (mode !== 'forgot' && pw.length < 6) {
       setState({ authError: 'Password must be at least 6 characters.' });
       return;
     }
-    const name = s.authName.trim();
-    if (s.authMode === 'signup' && !name) {
+    if (mode === 'signup' && !name) {
       setState({ authError: 'Enter your name.' });
       return;
     }
-    if (name) saveProfile(email, { ...loadProfile(email), name });
-    saveUser({ email });
-    setState({ screen: 'app', user: withProfile(email), scores: loadScores(email), answers: loadAnswers(email), vocab: loadVocab(email), exams: loadExams(email), authError: '' });
+    setState({ authBusy: true, authError: '', authInfo: '' });
+    const done = (patch) => setState({ authBusy: false, ...patch });
+    const origin = window.location.origin;
+
+    if (mode === 'signin') {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password: pw });
+      if (error) return done({ authError: friendlyAuthError(error) });
+      return enterApp(data.user);
+    }
+    if (mode === 'signup') {
+      const { data, error } = await supabase.auth.signUp({ email, password: pw, options: { data: { name }, emailRedirectTo: origin } });
+      if (error) return done({ authError: friendlyAuthError(error) });
+      // Supabase answers an existing email with a user that has no identities.
+      if (data.user && data.user.identities && data.user.identities.length === 0) {
+        return done({ authError: 'An account with this email already exists. Sign in instead.' });
+      }
+      if (data.session) return enterApp(data.user);
+      return done({ authMode: 'signin', authPassword: '', authInfo: `We sent a confirmation link to ${email}. Open it, then sign in.` });
+    }
+    if (mode === 'forgot') {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: origin });
+      if (error) return done({ authError: friendlyAuthError(error) });
+      return done({ authInfo: `If an account exists for ${email}, a reset link is on its way. Check your inbox.` });
+    }
+    // newPassword
+    const { data, error } = await supabase.auth.updateUser({ password: pw });
+    if (error) return done({ authError: friendlyAuthError(error) });
+    window.history.replaceState(null, '', window.location.pathname);
+    return enterApp(data.user);
+  }
+  function friendlyAuthError(error) {
+    const msg = (error && error.message) || '';
+    if (/invalid login credentials/i.test(msg)) return 'Wrong email or password.';
+    if (/email not confirmed/i.test(msg)) return 'Confirm your email first: open the link we sent you.';
+    if (/rate limit|too many/i.test(msg)) return 'Too many attempts. Wait a minute and try again.';
+    if (/same.*password|different from the old/i.test(msg)) return 'Choose a password different from your old one.';
+    if (/failed to fetch|network/i.test(msg)) return 'No connection to the server. Check your internet and try again.';
+    return msg || 'Something went wrong. Try again.';
   }
   // The signed-in user is { email, name, target, testDate }; name and target come from the
   // per-email profile so they survive sign-out.
@@ -224,9 +297,11 @@ export default function App() {
     saveProfile(s.user.email, profile);
     setState({ user: { ...s.user, ...profile } });
   }
-  function signOut() {
-    clearUser();
-    setState({ ...initialState() });
+  async function signOut() {
+    stopCloud();
+    stopAudioSync();
+    setState({ ...initialState(), screen: 'auth' });
+    if (supabase) await supabase.auth.signOut();
   }
   function toggleCLBPanel() {
     setState((s) => ({ showCLBPanel: !s.showCLBPanel }));
@@ -656,6 +731,8 @@ export default function App() {
   // ---------- VIEW MODEL ----------
   const s = stateRef.current;
 
+  if (s.screen === 'loading') return <LoadingScreen />;
+
   if (s.screen === 'auth') {
     return (
       <AuthScreen
@@ -668,9 +745,9 @@ export default function App() {
           onAuthPasswordChange: (e) => setState({ authPassword: e.target.value }),
           authName: s.authName,
           onAuthNameChange: (e) => setState({ authName: e.target.value }),
-          hasAuthError: !!s.authError,
           authError: s.authError,
-          authSubmitLabel: s.authMode === 'signin' ? 'Sign in' : 'Create account',
+          authInfo: s.authInfo,
+          authBusy: s.authBusy,
           submitAuth,
         }}
       />
