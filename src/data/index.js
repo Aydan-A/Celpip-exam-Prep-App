@@ -23,9 +23,18 @@ export function getTask(sectionId, taskIndex) {
   return SECTIONS[sectionId]?.tasks[taskIndex];
 }
 
+// Indexes of the items that can be drawn: everything except `retired` ones,
+// which stay in the bank only so saved answers and notes still find them.
+export function drawableIndexes(bank) {
+  return bank.map((_, i) => i).filter((i) => !bank[i].retired);
+}
+
+function randomFrom(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
 export function randomItemIndex(sectionId, taskIndex) {
-  const bank = getTask(sectionId, taskIndex).bank;
-  return Math.floor(Math.random() * bank.length);
+  return randomFrom(drawableIndexes(getTask(sectionId, taskIndex).bank));
 }
 
 // Full-length exam: every task in order, one random item per task. Sections
@@ -42,7 +51,7 @@ export function buildFullExamSequence(onlySection) {
       return;
     }
     SECTIONS[section].tasks.forEach((task, taskIndex) => {
-      const itemIndex = Math.floor(Math.random() * task.bank.length);
+      const itemIndex = randomFrom(drawableIndexes(task.bank));
       seq.push({ section, taskIndex, itemIndex });
     });
   });

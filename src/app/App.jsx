@@ -5,6 +5,7 @@ import {
   EXAM_ORDER,
   getTask,
   randomItemIndex,
+  drawableIndexes,
   buildFullExamSequence,
   mockPartStart,
   parseAnswerKey,
@@ -343,7 +344,7 @@ export default function App() {
     const s = stateRef.current;
     const task = getTask(s.activeSection, s.activeTaskIndex);
     const bank = task.bank;
-    const pool = bank.map((_, i) => i).filter((i) => !itemFilter || bank[i][task.filter.key] === itemFilter);
+    const pool = drawableIndexes(bank).filter((i) => !itemFilter || bank[i][task.filter.key] === itemFilter);
     const others = pool.filter((i) => i !== s.itemIndex);
     const choices = others.length ? others : pool;
     const next = choices[Math.floor(Math.random() * choices.length)];

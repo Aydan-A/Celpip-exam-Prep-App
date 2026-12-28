@@ -1,9 +1,20 @@
-// CELPIP Speaking — "Giving Advice" question bank (101). Topics supplied by the
+// CELPIP Speaking — "Giving Advice" question bank. Topics supplied by the
 // user, reworded into the exam's two-sentence style at their request:
 // the situation (who needs help and why), then "Give your … advice on …".
 // Each question has a `topic` (one of GIVING_ADVICE_TOPICS) for the practice
 // filter. Order is kept so item ids (sa-001…) still point at the same topic; #101 is
 // the user's own example question.
+//
+// Refresh 2026-12-28: compared with Task 1 scenarios reported online (prep
+// sites and test-taker recalls). Added #102+ for what the bank lacked:
+// decisions between two options, time or budget limits, newcomer life in
+// Canada, conflicts with people, and everyday problems (pets, scams, noise).
+// Near-duplicates are listed in GIVING_ADVICE_RETIRED: they stay in the list so
+// saved answers and notes still find their question, but are never drawn.
+export const GIVING_ADVICE_RETIRED = new Set([
+  50, 51, 52, 53, 54, 56, 60, 61, 63, 64, 72, 74, 78, 79, 81, 89, 90, 91, 92, 95, 97, 99,
+]);
+
 export const GIVING_ADVICE_TOPICS = [
   'Work & Career',
   'Education & Learning',
@@ -16,6 +27,7 @@ export const GIVING_ADVICE_TOPICS = [
   'Environment',
   'Moving & Settling In',
   'Technology & Online',
+  'Family & Relationships',
 ];
 
 export const SPEAKING_GIVING_ADVICE = [
@@ -120,4 +132,57 @@ export const SPEAKING_GIVING_ADVICE = [
   { topic: 'Home, Garden & Pets', prompt: "Your friend wants to redecorate their home but can't decide on a style. Give your friend advice on choosing a colour scheme and furniture." },
   { topic: 'Environment', prompt: "Your neighbour throws away a lot of food every week. Give your neighbour advice on planning meals and storing food more efficiently." },
   { topic: 'Environment', prompt: "Your friend wants to reduce household waste but doesn't know where to start. Give your friend advice on adopting more sustainable habits." },
+
+  // ---------- #102+ added 2026-12-28 ----------
+  // Decisions between two options
+  { topic: 'Work & Career', prompt: "Your friend has two job offers: one pays more but means a long commute, while the other is close to home but pays less. Give your friend advice on which offer to accept." },
+  { topic: 'Moving & Settling In', prompt: "Your cousin is moving to Canada and must choose between a big city with more jobs and a smaller town where housing is cheaper. Give your cousin advice on which place to choose." },
+  { topic: 'Education & Learning', prompt: "Your colleague is deciding between an evening college program and a full-time course that would mean leaving their job for a year. Give your colleague advice on which option to choose." },
+  { topic: 'Money & Shopping', prompt: "Your sibling needs a car for work and can either buy a reliable used car or lease a brand-new one. Give your sibling advice on which option makes more sense." },
+  { topic: 'Home, Garden & Pets', prompt: "A family member is deciding whether to keep renting or to use their savings to buy a small condo. Give your family member advice on making this decision." },
+  { topic: 'Travel & Transport', prompt: "Your friend has one week of vacation and can't decide between visiting family overseas and taking a cheaper trip within Canada. Give your friend advice on how to decide." },
+  { topic: 'Technology & Online', prompt: "Your parent wants a new phone but can't decide between an expensive latest model and a cheaper basic one. Give your parent advice on choosing a phone that suits their needs." },
+  { topic: 'Family & Relationships', prompt: "Your friend's elderly mother can no longer live alone, and your friend is choosing between moving her into their home and finding her a care residence. Give your friend advice on making this decision." },
+  { topic: 'Work & Career', prompt: "Your friend has been offered a better-paid job in another province, but their family doesn't want to move. Give your friend advice on making the decision." },
+  { topic: 'Education & Learning', prompt: "Your neighbour's daughter is finishing high school and can't decide between going to university and learning a trade. Give your neighbour advice on helping their daughter choose." },
+
+  // Time or budget limits
+  { topic: 'Education & Learning', prompt: "Your friend has to retake an English test in three weeks because their speaking score was too low. Give your friend advice on how to use the next three weeks." },
+  { topic: 'Events & Celebrations', prompt: "A family member is hosting a backyard barbecue for twenty neighbours but has a very small budget. Give your family member advice on planning the event." },
+  { topic: 'Money & Shopping', prompt: "Your neighbour is worried because grocery prices keep rising and their budget is tight. Give your neighbour advice on saving money on food." },
+  { topic: 'Money & Shopping', prompt: "Your sibling is about to graduate with a large student loan. Give your sibling advice on paying it off." },
+  { topic: 'Travel & Transport', prompt: "Your friend's flight was cancelled, and they are stuck at the airport the night before an important family event. Give your friend advice on what to do." },
+
+  // Newcomer life in Canada
+  { topic: 'Moving & Settling In', prompt: "Your cousin has just arrived in Canada and is worried about their first winter. Give your cousin advice on preparing for the cold weather." },
+  { topic: 'Health & Wellbeing', prompt: "Your neighbour moved to your city a few months ago and still hasn't found a family doctor. Give your neighbour advice on getting medical care in the meantime." },
+  { topic: 'Money & Shopping', prompt: "Your friend is new to Canada and has been told they need a credit history to rent an apartment. Give your friend advice on building their credit." },
+  { topic: 'Work & Career', prompt: "Your cousin has sent out dozens of job applications in Canada but hasn't received a single reply. Give your cousin advice on improving their job search." },
+  { topic: 'Moving & Settling In', prompt: "A family member is looking for an apartment to rent in a city where rents are very high. Give your family member advice on finding a suitable place they can afford." },
+  { topic: 'Travel & Transport', prompt: "Your friend has just moved to the city and doesn't have a car, but needs to get to work every day. Give your friend advice on getting around." },
+  { topic: 'Home, Garden & Pets', prompt: "Your cousin is about to sign their first lease but doesn't understand all the terms. Give your cousin advice on what to check before signing." },
+
+  // Problems with people
+  { topic: 'Family & Relationships', prompt: "Your friend had a serious argument with a close friend, and they haven't spoken for weeks. Give your friend advice on repairing the friendship." },
+  { topic: 'Home, Garden & Pets', prompt: "Your neighbour is often kept awake by loud music from the apartment upstairs. Give your neighbour advice on dealing with the situation." },
+  { topic: 'Home, Garden & Pets', prompt: "Your friend shares an apartment with a roommate who never cleans up and often pays the bills late. Give your friend advice on handling the problem." },
+  { topic: 'Family & Relationships', prompt: "Your sibling's teenage son spends most of his time playing video games, and his grades are dropping. Give your sibling advice on helping their son." },
+  { topic: 'Family & Relationships', prompt: "Your coworker's young child is starting kindergarten next month and is very anxious about it. Give your coworker advice on helping their child get ready." },
+  { topic: 'Family & Relationships', prompt: "Your friend's parents are visiting from overseas for two months, and your friend is worried about keeping them busy and happy. Give your friend advice on planning their stay." },
+  { topic: 'Work & Career', prompt: "Your colleague keeps having disagreements with another member of their team. Give your colleague advice on improving their working relationship." },
+  { topic: 'Work & Career', prompt: "Your friend has a new manager who criticizes their work in front of others. Give your friend advice on handling the situation professionally." },
+  { topic: 'Hobbies & Community', prompt: "Your classmate is very shy and is finding it hard to meet people at their new school. Give your classmate advice on making friends." },
+  { topic: 'Family & Relationships', prompt: "Your friend's elderly father lives alone and often feels lonely. Give your friend advice on helping their father stay active and connected." },
+
+  // Everyday problems
+  { topic: 'Home, Garden & Pets', prompt: "Your friend's dog has suddenly stopped eating and seems tired all the time. Give your friend advice on what to do." },
+  { topic: 'Education & Learning', prompt: "Your cousin has just failed an important exam and feels like giving up on their program. Give your cousin advice on what to do next." },
+  { topic: 'Money & Shopping', prompt: "Your friend wants to buy a used car from a private seller online but is afraid of being cheated. Give your friend advice on buying safely." },
+  { topic: 'Technology & Online', prompt: "A family member received an email asking them to confirm their bank details and isn't sure whether it is real. Give your family member advice on protecting themselves from online scams." },
+  { topic: 'Technology & Online', prompt: "Your parent wants to video-call relatives but finds smartphones confusing. Give your parent advice on learning to use their phone." },
+  { topic: 'Health & Wellbeing', prompt: "Your coworker sits at a desk all day and has recently started having back pain. Give your coworker advice on staying healthy at work." },
+  { topic: 'Health & Wellbeing', prompt: "Your friend has felt tired and unmotivated ever since the days got shorter in the fall. Give your friend advice on keeping their energy up during the winter months." },
+  { topic: 'Environment', prompt: "Your colleague drives to work alone every day and wants to cut fuel costs and pollution. Give your colleague advice on greener ways to commute." },
+  { topic: 'Hobbies & Community', prompt: "Your neighbour has just retired and feels bored at home. Give your neighbour advice on staying busy and finding new interests." },
+  { topic: 'Events & Celebrations', prompt: "Your friend has been asked to give a speech at their best friend's wedding but has never spoken in front of a crowd. Give your friend advice on preparing the speech." },
 ];

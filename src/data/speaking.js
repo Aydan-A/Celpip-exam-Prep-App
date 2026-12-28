@@ -1,7 +1,7 @@
 // Speaking — 8 official CELPIP tasks. Each task holds a bank of `speaking`
 // items with prep/response timing. Image-based tasks carry an `image` field
 // (null until a picture is supplied).
-import { SPEAKING_GIVING_ADVICE, GIVING_ADVICE_TOPICS } from './banks/speaking-giving-advice.js';
+import { SPEAKING_GIVING_ADVICE, GIVING_ADVICE_TOPICS, GIVING_ADVICE_RETIRED } from './banks/speaking-giving-advice.js';
 import { SPEAKING_PERSONAL_EXPERIENCE } from './banks/speaking-personal-experience.js';
 import { SPEAKING_DIFFICULT_SITUATION, DIFFICULT_SITUATION_TOPICS } from './banks/speaking-difficult-situation.js';
 import { SPEAKING_EXPRESSING_OPINIONS, EXPRESSING_OPINIONS_TOPICS } from './banks/speaking-expressing-opinions.js';
@@ -96,7 +96,7 @@ export const speaking = {
       instructions: 'A friend or family member has a problem. Give them advice on what to do.',
       // Every question has one `topic`, used by the practice filter.
       filter: { key: 'topic', label: 'Topic', values: GIVING_ADVICE_TOPICS },
-      bank: SPEAKING_GIVING_ADVICE.map(({ topic, prompt }, i) => ({ id: `sa-${String(i + 1).padStart(3, '0')}`, topic, prompt, image: null })),
+      bank: SPEAKING_GIVING_ADVICE.map(({ topic, prompt }, i) => ({ id: `sa-${String(i + 1).padStart(3, '0')}`, topic, prompt, image: null, retired: GIVING_ADVICE_RETIRED.has(i + 1) })),
       tips: [
         'Speak to the person directly — Use their name or role and "you": "Hi Anna, I know you are worried about…". Do not describe the advice to the examiner.',
         'Show you understand the problem — Open by restating their situation in one sentence so the listener knows you heard them.',
