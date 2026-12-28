@@ -113,7 +113,7 @@ export default function SpeakingItem({ v }) {
 
         {task.tips && (
           <Card style={{ padding: '18px 22px', marginBottom: 16 }}>
-            <Eyebrow style={{ marginBottom: 8 }}>{task.tipsTitle || 'Tips for this task'}</Eyebrow>
+            <Eyebrow style={{ marginBottom: 8 }}>{task.tipsTitle || 'CLB 11–12 tips for this task'}</Eyebrow>
             <GuideList items={task.tips} ordered={task.tipsOrdered} />
           </Card>
         )}

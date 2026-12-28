@@ -9,7 +9,7 @@ const RULES = [
 ];
 
 // Full-exam overview shown BEFORE the exam starts (Issue #2): the sections in
-// order with their length, and each section's scoring criteria and CLB 9+ tips
+// order with their length, and each section's scoring criteria and CLB 11–12 tips
 // one click away, so all guidance is available up front.
 export default function ExamIntro({ v }) {
   return (

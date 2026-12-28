@@ -20,7 +20,7 @@ export default function Dashboard({ v }) {
           accent={tone.success}
           eyebrow="Test Yourself Mode"
           title="Practice section by section"
-          body="Pick any section, see scoring criteria and CLB 9+ tips, and work through tasks with no time pressure unless you turn a timer on."
+          body="Pick any section, see scoring criteria and CLB 11–12 tips, and work through tasks with no time pressure unless you turn a timer on."
           chips={v.sections.map((sec) => ({ key: sec.id, label: sec.name, onClick: () => v.openSection(sec.id) }))}
           cta="Choose a section →"
           onClick={v.goSectionList}

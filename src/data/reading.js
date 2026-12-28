@@ -13,9 +13,13 @@ export const reading = {
     "Vocabulary in context — using surrounding sentences to determine a word's meaning",
   ],
   tips: [
-    'Read the question stems first, then scan the passage for matching keywords.',
-    "For inference questions, ask what the author implies rather than only what's written.",
-    "When unsure of a word, substitute each answer choice and see which keeps the sentence's meaning.",
+    'Aim for near-perfect accuracy — levels 11–12 leave room for only a handful of mistakes across all 38 questions, so every question counts.',
+    'Match meaning, not words — correct answers are paraphrased; an option that copies exact words from the passage is often the trap.',
+    'Prove every answer — point to the exact sentence that supports it before you click; if you cannot find it, re-read that paragraph.',
+    'Read for attitude — in correspondence and viewpoints, track who thinks what, how strongly, and whether they change their mind ("admittedly", "yet", "on second thought").',
+    'Part 3 — before choosing E (not given), check every paragraph; choose it only when no paragraph clearly covers the statement.',
+    "Use context for unknown words — the sentences around a word usually define it; test each option in the gap and keep the one that preserves the writer's meaning.",
+    'Budget your time — keep moving on hard items and come back; there is no penalty for wrong answers, so never leave a question blank.',
   ],
   tasks: [
     {

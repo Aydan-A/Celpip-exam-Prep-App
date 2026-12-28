@@ -13,9 +13,13 @@ export const listening = {
     'Detail comprehension — catching specific facts, numbers, and names under time pressure',
   ],
   tips: [
-    'Skim the questions and options before playback starts so you know what to listen for.',
-    'Jot down numbers, names, and dates the moment you hear them.',
-    'Watch for distractor options that repeat words from the audio but change the meaning.',
+    'Aim for near-perfect accuracy — levels 11–12 leave room for only a handful of mistakes across all 38 questions.',
+    'Expect one play only — the recording is not repeated and most questions appear after it ends, so listen for the whole picture, not one detail.',
+    'Take structured notes — for each speaker: who they are, the problem, what they suggest, what they decide, plus any numbers, times or places.',
+    'Follow changes of mind — "Actually…", "On second thought…", "That said…" usually signal the answer; the first idea mentioned is often a distractor.',
+    'Listen for attitude and tone — 11–12 questions ask how a speaker feels or what they imply (doubtful, reluctant, sarcastic), not only what they say.',
+    'Beware of echoed words — options that repeat words from the audio but change the meaning are the most common trap; choose the paraphrase.',
+    'Train with the mocks — replay a full mock after checking it and find the exact moment each answer was given.',
   ],
   tasks: [
     {

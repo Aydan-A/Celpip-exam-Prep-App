@@ -72,7 +72,7 @@ export default function WritingItem({ v }) {
 
       {sampleUnlocked && (
         <Card style={{ padding: '18px 22px', marginBottom: 16 }}>
-          <Heading level="section" style={{ marginBottom: 12 }}>How to score 10–12 on this task</Heading>
+          <Heading level="section" style={{ marginBottom: 12 }}>How to score 11–12 on this task</Heading>
           <GuideList items={task.tips} />
         </Card>
       )}

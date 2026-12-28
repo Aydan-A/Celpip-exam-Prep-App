@@ -1,6 +1,6 @@
 import { Eyebrow, Grid, color, fontSize, fontWeight, lineHeight } from '../../design-system/index.js';
 
-// A section's scoring criteria + CLB 9+ tips (Issue #2: all advice is visible
+// A section's scoring criteria + CLB 11–12 tips (Issue #2: all advice is visible
 // before any task starts). Used on the task list and the full-exam intro.
 export default function SectionGuide({ section }) {
   const hasTips = section.tips && section.tips.length > 0;
@@ -12,7 +12,7 @@ export default function SectionGuide({ section }) {
       </div>
       {hasTips && (
         <div>
-          <Eyebrow style={{ marginBottom: 8 }}>CLB 9+ tips</Eyebrow>
+          <Eyebrow style={{ marginBottom: 8 }}>CLB 11–12 tips</Eyebrow>
           <GuideList items={section.tips} />
         </div>
       )}
