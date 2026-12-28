@@ -4,6 +4,8 @@ import { canTranscribe } from '../../lib/recorder.js';
 import VocabSticky from '../vocab/VocabSticky.jsx';
 import ItemFilter from './ItemFilter.jsx';
 import DraftCard from './DraftCard.jsx';
+import { useState } from 'react';
+import { buildSpeakingChatPrompt, chatGptUrl } from '../../lib/chatPrompt.js';
 import ScoreSelect from '../answers/ScoreSelect.jsx';
 import RedPenView from '../answers/RedPenView.jsx';
 
@@ -141,8 +143,8 @@ function Review({ v }) {
   const { taskState: t, handlers } = v;
   const saved = t.savedId && v.savedAnswers.find((a) => a.id === t.savedId);
   const same = (stored, live) => (stored || '') === (live.trim() ? live : '');
-  const upToDate = saved && saved.text === t.transcript && same(saved.improved, t.improved) && same(saved.model, t.model) && (saved.score || null) === t.score;
-  const hasSomething = !!(t.transcript.trim() || t.audioBlob || t.improved.trim() || t.model.trim());
+  const upToDate = saved && saved.text === t.transcript && same(saved.improved, t.improved) && same(saved.model, t.model) && same(saved.chatFinal, t.chatFinal) && (saved.score || null) === t.score;
+  const hasSomething = !!(t.transcript.trim() || t.audioBlob || t.improved.trim() || t.model.trim() || t.chatFinal.trim());
   const words = (t.transcript.trim().match(/\S+/g) || []).length;
   return (
     <div style={{ marginBottom: 14 }}>
@@ -164,6 +166,8 @@ function Review({ v }) {
         <div style={{ fontSize: 12, color: color.textMuted }}>{words} words</div>
         <CopyButton text={t.transcript} />
       </div>
+
+      <ChatGptPractice v={v} />
 
       <Eyebrow style={{ marginBottom: 6 }}>Improved answer</Eyebrow>
       <TextArea
@@ -201,6 +205,53 @@ function Review({ v }) {
 }
 
 const countWords = (text) => (text.trim().match(/\S+/g) || []).length;
+
+// Practise with ChatGPT: opens a new chat with the question, the transcript and
+// coaching steps (the prompt is copied too), then the user pastes the final
+// version back here. Red pen shows what changed from what they said.
+function ChatGptPractice({ v }) {
+  const { item, task, taskState: t, handlers } = v;
+  const [opened, setOpened] = useState(false);
+
+  function open() {
+    const prompt = buildSpeakingChatPrompt({ task, item, transcript: t.transcript, origin: window.location.origin });
+    navigator.clipboard?.writeText(prompt)?.catch(() => {});
+    window.open(chatGptUrl(prompt), '_blank', 'noopener');
+    setOpened(true);
+  }
+
+  return (
+    <div style={{ border: `1px solid ${color.border}`, borderRadius: radius.md, padding: '14px 16px', marginBottom: 16, background: color.surfaceSubtle }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+        <div style={{ minWidth: 0, flex: '1 1 240px' }}>
+          <Eyebrow>💬 Practise with ChatGPT</Eyebrow>
+          <div style={{ fontSize: fontSize.sm, color: color.textMuted, marginTop: 4 }}>
+            Opens ChatGPT with this question and your answer. Work on it there, write <b>final</b>, and paste the last version below.
+          </div>
+        </div>
+        <Button size="sm" onClick={open}>Open ChatGPT ↗</Button>
+      </div>
+      {opened && (
+        <div style={{ fontSize: 12, color: color.textMuted, marginTop: 8 }}>
+          The prompt is also copied — if ChatGPT opens empty, paste it with ⌘V / Ctrl+V.
+        </div>
+      )}
+
+      <Eyebrow style={{ margin: '14px 0 6px' }}>Final version from ChatGPT</Eyebrow>
+      <TextArea
+        placeholder="Paste the final version ChatGPT gave you here…"
+        value={t.chatFinal}
+        onChange={handlers.onChatFinalChange}
+        minHeight={120}
+      />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 8 }}>
+        <div style={{ fontSize: 12, color: color.textMuted }}>{countWords(t.chatFinal)} words</div>
+        <CopyButton text={t.chatFinal} />
+      </div>
+      {t.transcript.trim() && t.chatFinal.trim() && <RedPenView original={t.transcript} improved={t.chatFinal} style={{ marginTop: 12 }} />}
+    </div>
+  );
+}
 
 function Notes({ text, style }) {
   return (

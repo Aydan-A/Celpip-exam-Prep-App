@@ -54,7 +54,7 @@ function AnswerRow({ a, sec, task, item, last, showSection, onUpdate, onDelete }
           {task.name}
         </span>
         <span style={{ fontSize: fontSize.sm, fontFamily: font.mono, color: color.textMuted }}>
-          {new Date(a.date).toLocaleDateString()} · {a.words} words{a.audio ? ' · 🎙' : ''}{a.edited ? ' · edited' : ''}{a.improved ? ' · ✎ rewrite' : ''}{a.model ? ' · ★ 11–12' : ''}
+          {new Date(a.date).toLocaleDateString()} · {a.words} words{a.audio ? ' · 🎙' : ''}{a.edited ? ' · edited' : ''}{a.improved ? ' · ✎ rewrite' : ''}{a.model ? ' · ★ 11–12' : ''}{a.chatFinal ? ' · 💬 ChatGPT' : ''}
         </span>
         {a.score && <Badge tone={clbBandInfo(a.score)} mono>Level {a.score}</Badge>}
       </summary>
@@ -80,6 +80,21 @@ function AnswerRow({ a, sec, task, item, last, showSection, onUpdate, onDelete }
       )}
 
       {!speaking && <SuggestedAnswer item={item} />}
+
+      {speaking && (
+        <>
+          <EditableText
+            label="Final version from ChatGPT"
+            hint="The last version you worked out in ChatGPT."
+            value={a.chatFinal || ''}
+            task={task}
+            empty="Not added yet."
+            editLabel={a.chatFinal ? '✏️ Edit ChatGPT version' : '💬 Add ChatGPT version'}
+            onSave={(val) => onUpdate(a.id, 'chatFinal', val)}
+          />
+          {a.text && a.chatFinal && <RedPenView original={a.text} improved={a.chatFinal} style={{ marginTop: 16 }} />}
+        </>
+      )}
 
       <EditableText
         label="Your improved version"
