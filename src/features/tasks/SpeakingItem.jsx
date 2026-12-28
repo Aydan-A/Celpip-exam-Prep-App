@@ -3,6 +3,7 @@ import { GuideList } from '../practice/SectionGuide.jsx';
 import { canTranscribe } from '../../lib/recorder.js';
 import VocabSticky from '../vocab/VocabSticky.jsx';
 import ItemFilter from './ItemFilter.jsx';
+import DraftCard from './DraftCard.jsx';
 import ScoreSelect from '../answers/ScoreSelect.jsx';
 import RedPenView from '../answers/RedPenView.jsx';
 
@@ -110,6 +111,8 @@ export default function SpeakingItem({ v }) {
             </>
           )}
         </Card>
+
+        {v.isPractice && <DraftCard taskId={task.id} />}
 
         {task.tips && (
           <Card style={{ padding: '18px 22px', marginBottom: 16 }}>

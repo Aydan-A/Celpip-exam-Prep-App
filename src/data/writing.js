@@ -54,7 +54,7 @@ export const writing = {
         'Open with a greeting and a first sentence that says why you are writing; close with a polite final line and your name.',
         'When you ask for something, make it specific and reasonable — what you want, by when, and what happens next.',
         'Write with strong, precise vocabulary — a CLB 11–12 email uses collocations such as "express my dissatisfaction", "fall short of expectations", "at your earliest convenience", and varied structures ("Should the problem persist…", "Failing that…"). Only use words you can use accurately.',
-        'Don\'t write from a memorised template — stock sentences that don\'t fit the situation weaken Content and Vocabulary. Build each email from its own bullet points.',
+        'Use a frame, not a memorised email — the Speed draft gives you the structure, but what goes in each slot must come from this task\'s situation and bullet points; stock sentences that don\'t fit weaken Content and Vocabulary.',
       ],
       sampleNotes: [
         'The first sentence states the purpose and reuses the details from the situation (company, city, date).',

@@ -2,6 +2,7 @@ import { Badge, Button, Card, Eyebrow, Heading, TextArea, Text, color, fontSize,
 import { GuideList } from '../practice/SectionGuide.jsx';
 import TaskTimer from './TaskTimer.jsx';
 import ItemFilter from './ItemFilter.jsx';
+import DraftCard from './DraftCard.jsx';
 
 const countWords = (text) => (text.trim().match(/\S+/g) || []).length;
 
@@ -55,6 +56,8 @@ export default function WritingItem({ v }) {
           )}
         </div>
       </Card>
+
+      {v.isPractice && <DraftCard taskId={task.id} />}
 
       <Card style={{ padding: '16px 22px 18px', marginBottom: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
