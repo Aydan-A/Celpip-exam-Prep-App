@@ -39,7 +39,7 @@ function freshTaskState(sectionId, taskIndex, mode) {
     return { kind: 'mcq', answers: [], submitted: false, timeLeft: (task.minutes || 10) * 60, timerEnabled: running, running };
   }
   if (task.kind === 'writing') {
-    return { kind: 'writing', text: '', choice: null, savedId: null, showSample: false, timeLeft: (task.minutes || 27) * 60, timerEnabled: running, running };
+    return { kind: 'writing', text: '', choice: null, savedId: null, improved: '', showSample: false, timeLeft: (task.minutes || 27) * 60, timerEnabled: running, running };
   }
   // speaking
   return {
@@ -84,15 +84,25 @@ function initialState() {
     itemIndex: null,
     itemFilter: null, // practice filter value on the task's `filter.key` (email type, survey topic); null = all
     task: null,
-    mock: null, // videoMock state: { section, index, part: null | partIndex, answers: {qNum: letter}, checked, result }
+    mock: null, // videoMock state: { section, index, part: null | partIndex on screen, answers: {qNum: letter}, checked: {partIndex: true}, startedAt }
     exam: { seq: [], step: 0, scope: null, results: {} }, // scope: null = full exam, else a single section id; results: this run's video mock scores by section
     scores: {}, // { [sectionId]: { [taskId]: result } }
     answers: [], // saved writing / speaking responses, newest first
     vocab: [], // the user's vocabulary collection, newest first
     exams: [], // finished full / section mock runs, newest first
     answersFilter: 'all', // My answers tab: all | writing | speaking
-    showCLBPanel: false,
+    showCLBPanel: readCLBSwitch(),
   };
+}
+
+// The CLB scale switch is remembered per browser.
+const CLB_SWITCH_KEY = 'celpip_clb_scale';
+function readCLBSwitch() {
+  try {
+    return localStorage.getItem(CLB_SWITCH_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 // "today" / "yesterday" / "5 days ago" for an ISO timestamp.
@@ -306,7 +316,13 @@ export default function App() {
     if (supabase) await supabase.auth.signOut();
   }
   function toggleCLBPanel() {
-    setState((s) => ({ showCLBPanel: !s.showCLBPanel }));
+    const on = !stateRef.current.showCLBPanel;
+    try {
+      localStorage.setItem(CLB_SWITCH_KEY, on ? '1' : '0');
+    } catch {
+      /* storage blocked — the switch still works for this visit */
+    }
+    setState({ showCLBPanel: on });
   }
 
   // ---------- NAV ----------
@@ -353,50 +369,88 @@ export default function App() {
   }
 
   // ---------- VIDEO MOCK (Listening / Reading) ----------
-  // Runs in the active section. `part` limits the answer sheet (and score) to
-  // one part; null = whole test.
+  // Runs in the active section. One attempt always covers the whole test:
+  // `part` is only the part on screen (null = all), `answers` are kept across
+  // parts, and `checked` holds the parts already marked against the key.
+  function freshMock(section, index, part = null) {
+    return { section, index, part, answers: {}, checked: {}, startedAt: new Date().toISOString() };
+  }
   function startVideoMock(index, part = null) {
     const section = stateRef.current.activeSection;
     const mocks = SECTIONS[section].videoMocks;
     const i = index != null ? index : Math.floor(Math.random() * mocks.length);
-    setState({ view: 'videoMock', mode: 'practice', mock: { section, index: i, part, answers: {}, checked: false, result: null } });
+    setState({ view: 'videoMock', mode: 'practice', mock: freshMock(section, i, part) });
   }
-  function selectVideoMock(index, part = stateRef.current.mock.part) {
-    setState((s) => ({ mock: { section: s.mock.section, index, part, answers: {}, checked: false, result: null } }));
+  function setMockPart(part) {
+    setState((s) => ({ mock: { ...s.mock, part } }));
+  }
+  // Clear one part (or, with null, the whole sheet) to answer it again.
+  function retakeVideoMock(part) {
+    setState((s) => {
+      if (part == null) return { mock: freshMock(s.mock.section, s.mock.index) };
+      const { first, count } = gradeMock(s.mock)[part];
+      const answers = Object.fromEntries(Object.entries(s.mock.answers).filter(([n]) => n < first || n >= first + count));
+      return { mock: { ...s.mock, answers, checked: { ...s.mock.checked, [part]: false } } };
+    });
+  }
+  // Per-part view of an attempt: question range, how many are answered, and
+  // how many match the key.
+  function gradeMock(mock) {
+    const sec = SECTIONS[mock.section];
+    const key = parseAnswerKey(sec.videoMocks[mock.index].answers);
+    return sec.mockParts.map((p, i) => {
+      const first = mockPartStart(sec.mockParts, i);
+      const nums = Array.from({ length: p.count }, (_, k) => first + k);
+      return {
+        ...p,
+        first,
+        answered: nums.filter((n) => mock.answers[n]).length,
+        correct: key ? nums.filter((n) => mock.answers[n] === key[n - 1]).length : 0,
+        checked: !!mock.checked[i],
+      };
+    });
   }
   function setMockAnswer(qNum, letter) {
     setState((s) => {
-      if (!s.mock || s.mock.checked) return null;
+      if (!s.mock || gradeMock(s.mock).some((p) => p.checked && qNum >= p.first && qNum < p.first + p.count)) return null;
       return { mock: { ...s.mock, answers: { ...s.mock.answers, [qNum]: letter } } };
     });
   }
-  function checkVideoMock() {
+  // Mark one part (or, with null, every part) and record the score. Once all
+  // parts are marked the whole-test result replaces this attempt's part results,
+  // so no question counts twice in the score tracker.
+  function checkVideoMock(part = null) {
     const s = stateRef.current;
     const sec = SECTIONS[s.mock.section];
     const item = sec.videoMocks[s.mock.index];
-    const key = parseAnswerKey(item.answers);
-    if (!key) return;
-    const { part } = s.mock;
-    const first = part == null ? 1 : mockPartStart(sec.mockParts, part);
-    const total = part == null ? key.length : sec.mockParts[part].count;
-    let correct = 0;
-    let answered = 0;
-    for (let n = first; n < first + total; n++) {
-      if (s.mock.answers[n]) answered++;
-      if (s.mock.answers[n] === key[n - 1]) correct++;
-    }
+    if (!item.answers) return;
+    const checked = { ...s.mock.checked };
+    sec.mockParts.forEach((_, i) => { if (part == null || part === i) checked[i] = true; });
+    const mock = { ...s.mock, checked };
+    const grades = gradeMock(mock);
+    const whole = grades.every((p) => p.checked);
+    const scored = whole ? grades : [grades[part]];
+    const sum = (field) => scored.reduce((n, p) => n + p[field], 0);
+    const first = scored[0].first;
+    const correct = sum('correct');
+    const total = sum('count');
     const clb = clbFromPercent(Math.round((correct / total) * 100));
-    setState({ mock: { ...s.mock, checked: true, result: { correct, total, clb } } });
+    setState({ mock });
     if (s.mode === 'full') {
       setState({ exam: { ...s.exam, results: { ...s.exam.results, [sec.id]: { correct, total, clb, label: item.label } } } });
     }
     // A blank sheet is not a real attempt — keep it out of the score tracker.
-    if (!answered) return;
-    const scoreId = part == null ? item.id : `${item.id}-p${part + 1}`;
+    if (!sum('answered')) return;
+    if (whole) {
+      grades.forEach((_, i) => {
+        const partId = `${item.id}-p${i + 1}`;
+        const old = (stateRef.current.scores[sec.id] || {})[partId];
+        if (old && old.date >= mock.startedAt) deleteScore(sec.id, partId);
+      });
+    }
     // Keep the answer sheet so My answers can show it against the key.
-    const sheet = {};
-    for (let n = first; n < first + total; n++) if (s.mock.answers[n]) sheet[n] = s.mock.answers[n];
-    saveScore(sec.id, scoreId, { type: 'mcq', correct, total, clb, date: new Date().toISOString(), mockId: item.id, part, first, answers: sheet });
+    const sheet = Object.fromEntries(Object.entries(mock.answers).filter(([n]) => n >= first && n < first + total));
+    saveScore(sec.id, whole ? item.id : `${item.id}-p${part + 1}`, { type: 'mcq', correct, total, clb, date: new Date().toISOString(), mockId: item.id, part: whole ? null : part, first, answers: sheet });
   }
   // Remove one Listening / Reading result (from My answers).
   function deleteScore(sectionId, scoreId) {
@@ -428,7 +482,7 @@ export default function App() {
     const s = stateRef.current;
     const { section, taskIndex, itemIndex, mockIndex } = s.exam.seq[step];
     if (mockIndex != null) {
-      setState({ view: 'videoMock', activeSection: section, activeTaskIndex: null, itemIndex: null, task: null, mock: { section, index: mockIndex, part: null, answers: {}, checked: false, result: null } });
+      setState({ view: 'videoMock', activeSection: section, activeTaskIndex: null, itemIndex: null, task: null, mock: freshMock(section, mockIndex) });
       return;
     }
     setState({ view: 'task', activeSection: section, activeTaskIndex: taskIndex, itemIndex, mock: null, task: freshTaskState(section, taskIndex, 'full') });
@@ -532,6 +586,7 @@ export default function App() {
       choice: t.choice,
       text: t.text,
       words: (t.text.trim().match(/\S+/g) || []).length,
+      improved: t.improved.trim() ? t.improved : undefined,
       date: new Date().toISOString(),
     };
     const answers = [entry, ...s.answers.filter((a) => a.id !== id)];
@@ -824,7 +879,7 @@ export default function App() {
     else if (t.kind === 'writing') continueDisabled = !(t.text.trim() || t.timeLeft === 0);
     else if (t.kind === 'speaking') continueDisabled = t.phase !== 'review';
   }
-  if (s.mode === 'full' && s.view === 'videoMock' && s.mock) continueDisabled = !s.mock.checked;
+  if (s.mode === 'full' && s.view === 'videoMock' && s.mock) continueDisabled = !gradeMock(s.mock).every((p) => p.checked);
   const isLastExamStep = s.mode === 'full' && s.exam.step >= s.exam.seq.length - 1;
 
   // Report rows.
@@ -894,11 +949,10 @@ export default function App() {
     mock: s.mock,
     mockItem: mockItem,
     mockKey: mockItem ? parseAnswerKey(mockItem.answers) : null,
-    mockPart: s.mock ? s.mock.part : null,
-    mockParts: !mockSection ? [] : s.mock.part != null ? [mockSection.mockParts[s.mock.part]] : mockSection.mockParts,
-    mockFirstQ: mockSection && s.mock.part != null ? mockPartStart(mockSection.mockParts, s.mock.part) : 1,
+    mockGrades: s.mock ? gradeMock(s.mock) : [],
     startVideoMock,
-    selectVideoMock,
+    setMockPart,
+    retakeVideoMock,
     setMockAnswer,
     checkVideoMock,
 

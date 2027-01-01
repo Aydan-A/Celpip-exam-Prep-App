@@ -1,57 +1,65 @@
+import { useRef } from 'react';
 import { MOCK_OPTION_LETTERS } from '../../data/index.js';
 import { clbBandInfo } from '../../lib/clb.js';
 import ExamBar from '../exam/ExamBar.jsx';
-import { Alert, BackLink, Badge, Button, Card, Eyebrow, Heading, Mono, PageHeader, Select, color, fontSize, radius, tone } from '../../design-system/index.js';
+import { Alert, BackLink, Badge, Button, Card, Eyebrow, Heading, Mono, PageHeader, Select, color, fontSize, fontWeight, layout, radius, tone } from '../../design-system/index.js';
 
-// Listening / Reading video mock: the YouTube video plays the whole test; the
-// candidate marks answers on the sheet below and checks them at the end. With
-// a part picked, only that part's questions are shown and scored.
+// Listening / Reading video mock: the whole test lives on this one page. The
+// YouTube video plays it; the answer sheet below has a tab per part (or all
+// parts at once). Switching tabs keeps the video and every answer. In practice
+// each part can be checked on its own; in full-exam mode the test is fixed and
+// the whole sheet is checked once, which unlocks Continue.
 // Auto-scoring needs the item's answer key (data/videoMocks.js,
-// data/readingVideoMocks.js). In full-exam mode the test is fixed (no
-// picker) and Continue unlocks once the answers are checked.
+// data/readingVideoMocks.js).
 export default function VideoMockScreen({ v }) {
   const sec = v.mockSection;
   const item = v.mockItem;
-  const allParts = sec.mockParts;
   const isReading = sec.id === 'reading';
-  const { answers, checked, result } = v.mock;
+  const { answers, part } = v.mock;
   const key = v.mockKey;
-  const part = v.mockPart;
-  const totalQ = v.mockParts.reduce((a, p) => a + p.count, 0);
-  const answered = Object.keys(answers).filter((n) => n >= v.mockFirstQ && n < v.mockFirstQ + totalQ).length;
-  // Unanswered questions count as wrong, so confirm before scoring a partly
-  // filled sheet. An empty sheet can't be checked in practice.
-  function check() {
-    if (answered < totalQ && !window.confirm(`You answered ${answered} of ${totalQ} questions. Unanswered ones count as wrong. Check anyway?`)) return;
-    v.checkVideoMock();
+  const parts = v.mockGrades;
+  const sheetRef = useRef(null);
+
+  const shown = part == null ? parts : [parts[part]];
+  const sum = (list, field) => list.reduce((n, p) => n + p[field], 0);
+  const allChecked = parts.every((p) => p.checked);
+  const shownChecked = shown.every((p) => p.checked);
+  const isLastPart = part === parts.length - 1;
+
+  function showPart(next) {
+    v.setMockPart(next);
+    sheetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  let qNum = v.mockFirstQ - 1;
+  // Unanswered questions count as wrong, so confirm before scoring a partly
+  // filled sheet. An empty sheet can't be checked in practice.
+  function check(target) {
+    const list = target == null ? parts : [parts[target]];
+    const answered = sum(list, 'answered');
+    const total = sum(list, 'count');
+    if (answered < total && !window.confirm(`You answered ${answered} of ${total} questions. Unanswered ones count as wrong. Check anyway?`)) return;
+    v.checkVideoMock(target);
+  }
+
   return (
     <>
       {v.isFull ? <ExamBar v={v} /> : <BackLink onClick={v.goTaskList}>{sec.name}</BackLink>}
       <PageHeader
-        title={`${sec.name} · ${item.label}${part != null ? ` · Part ${part + 1}` : ''}`}
+        title={`${sec.name} · ${item.label}`}
         subtitle={
-          part != null
-            ? `Skip the video to Part ${part + 1} (${allParts[part].name.split(' · ')[1]}) and mark your answers below as you ${isReading ? 'read' : 'listen'}.`
-            : isReading
-              ? 'Work through the video part by part, pausing to read each passage. Mark your answer for each question below, then check at the end.'
-              : 'Play the video once, top to bottom, like the real exam. Mark your answer for each question below as you go, then check at the end.'
+          isReading
+            ? 'All parts are on this page. Pause the video to read each passage, and switch parts on the answer sheet — your answers stay.'
+            : 'All parts are on this page. Play the video and switch parts on the answer sheet as you go — your answers stay.'
         }
         style={{ marginTop: 8, marginBottom: 18 }}
         actions={!v.isFull && (
           <>
-            <Select value={v.mock.index} onChange={(e) => v.selectVideoMock(Number(e.target.value))}>
+            <Select aria-label="Choose a test" value={v.mock.index} onChange={(e) => v.startVideoMock(Number(e.target.value), part)}>
               {v.videoMocks.map((m, i) => (
                 <option key={m.id} value={i}>{m.label}{m.answers ? '' : ' — no key yet'}</option>
               ))}
             </Select>
-            <Select value={part == null ? 'all' : part} onChange={(e) => v.selectVideoMock(v.mock.index, e.target.value === 'all' ? null : Number(e.target.value))}>
-              <option value="all">All {allParts.length} parts</option>
-              {allParts.map((p, i) => <option key={p.name} value={i}>{p.name}</option>)}
-            </Select>
-            <Button variant="outline" size="sm" onClick={() => v.startVideoMock(null, v.mockPart)} style={{ padding: '10px 14px' }}>🔀 Random test</Button>
+            <Button variant="outline" size="sm" onClick={() => v.startVideoMock(null, part)} style={{ padding: '10px 14px' }}>🔀 Random test</Button>
           </>
         )}
       />
@@ -67,80 +75,138 @@ export default function VideoMockScreen({ v }) {
         />
       </div>
 
-      <Card style={{ padding: '20px 22px', marginBottom: 18 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-          <Heading level="section">Answer sheet</Heading>
-          <Mono size="sm" color={color.textMuted} style={{ fontWeight: 400 }}>{answered} / {totalQ} answered</Mono>
-        </div>
-
-        {v.mockParts.map((p) => (
-          <div key={p.name}>
-            <Eyebrow color={color.primary} style={{ margin: '16px 0 8px' }}>{p.name}</Eyebrow>
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${(p.options || MOCK_OPTION_LETTERS).length > 4 ? 212 : 180}px, 1fr))`, gap: 8 }}>
-              {Array.from({ length: p.count }, () => ++qNum).map((n) => {
-                const picked = answers[n];
-                const correctLetter = key ? key[n - 1] : null;
-                const isRight = checked && picked === correctLetter;
-                const isWrong = checked && picked && picked !== correctLetter;
-                return (
-                  <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 6, border: '1px solid ' + (isRight ? color.success : isWrong ? color.danger : color.border), borderRadius: radius.md, padding: '7px 9px', background: isRight ? tone.success.bg : isWrong ? tone.danger.bg : color.surfaceSubtle }}>
-                    <Mono size={12} color={color.textSecondary} style={{ width: 20 }}>{n}.</Mono>
-                    {(p.options || MOCK_OPTION_LETTERS).map((L) => (
-                      <button
-                        key={L}
-                        type="button"
-                        className="ds-focusable"
-                        disabled={checked}
-                        onClick={() => v.setMockAnswer(n, L)}
-                        aria-pressed={picked === L}
-                        style={{
-                          width: 26, height: 26, borderRadius: radius.sm, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0,
-                          fontSize: 12, fontWeight: 700, cursor: checked ? 'default' : 'pointer', userSelect: 'none',
-                          background: picked === L ? color.primary : color.surface,
-                          color: picked === L ? color.textOnInverse : color.textSecondary,
-                          border: '1px solid ' + (picked === L ? color.primary : color.borderStrong),
-                        }}
-                      >
-                        {L}
-                      </button>
-                    ))}
-                    {isWrong && <Mono size={11.5} color={color.success}>→{correctLetter}</Mono>}
-                  </div>
-                );
-              })}
-            </div>
+      <div ref={sheetRef} style={{ scrollMarginTop: layout.navHeight + (v.isFull ? 96 : 12) }}>
+        <Card style={{ padding: '20px 22px', marginBottom: 18 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 }}>
+            <Heading level="section">Answer sheet</Heading>
+            <Mono size="sm" color={color.textMuted} style={{ fontWeight: 400 }}>{sum(parts, 'answered')} / {sum(parts, 'count')} answered</Mono>
           </div>
-        ))}
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginTop: 20 }}>
-          {key ? (
-            checked ? (
-              <ScoreBadge result={result} />
-            ) : (
-              <div style={{ fontSize: fontSize.sm, color: color.textMuted }}>
-                {answered ? `${answered} / ${totalQ} answered · ` : ''}Finish the video, then check your answers{v.isFull ? ' to continue' : ''}.
-              </div>
-            )
-          ) : (
-            <Alert tone="warning" style={{ padding: '9px 13px', borderRadius: radius.md }}>
+          <div role="tablist" aria-label="Parts" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <PartTab label="All parts" active={part == null} onClick={() => v.setMockPart(null)} />
+            {parts.map((p, i) => (
+              <PartTab
+                key={p.name}
+                label={`Part ${i + 1}`}
+                detail={p.checked ? `✓ ${p.correct}/${p.count}` : `${p.answered}/${p.count}`}
+                done={p.checked}
+                active={part === i}
+                onClick={() => v.setMockPart(i)}
+              />
+            ))}
+          </div>
+
+          {shown.map((p) => (
+            <div key={p.name}>
+              <Eyebrow color={color.primary} style={{ margin: '18px 0 8px' }}>{p.name}</Eyebrow>
+              <PartSheet p={p} answers={answers} answerKey={key} onPick={v.setMockAnswer} />
+            </div>
+          ))}
+
+          {!key && (
+            <Alert tone="warning" style={{ padding: '9px 13px', borderRadius: radius.md, marginTop: 20 }}>
               ⚠ The answer key for this test hasn't been added yet, so it can't be auto-scored. Pick a test with a key, or add one in src/data/.
             </Alert>
           )}
-          {!checked && <Button onClick={check} disabled={!key || (!answered && !v.isFull)}>Check answers</Button>}
-          {checked && v.isFull && <Button onClick={v.continueExam}>{v.continueBtnLabel}</Button>}
-          {checked && !v.isFull && <Button variant="outline" size="sm" onClick={() => v.selectVideoMock(v.mock.index)} style={{ padding: '10px 14px' }}>↺ Retake this test</Button>}
-        </div>
-      </Card>
+
+          {key && shownChecked && (
+            <ScoreBadge label={part == null ? 'Whole test' : `Part ${part + 1}`} correct={sum(shown, 'correct')} total={sum(shown, 'count')} clbFromPercent={v.clbFromPercent} style={{ marginTop: 20 }} />
+          )}
+          {key && part != null && allChecked && (
+            <ScoreBadge label="Whole test" correct={sum(parts, 'correct')} total={sum(parts, 'count')} clbFromPercent={v.clbFromPercent} style={{ marginTop: 10 }} />
+          )}
+
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
+            {part != null && part > 0 && (
+              <Button variant="outline" onClick={() => showPart(part - 1)} style={{ marginRight: 'auto' }}>← Part {part}</Button>
+            )}
+            {!v.isFull && shownChecked && (
+              <Button variant="outline" onClick={() => v.retakeVideoMock(part)}>↺ Retake {part == null ? 'this test' : `Part ${part + 1}`}</Button>
+            )}
+            {!v.isFull && part != null && !shownChecked && (
+              <Button variant="outline" onClick={() => check(part)} disabled={!key || !parts[part].answered}>Check Part {part + 1}</Button>
+            )}
+            {(part == null || isLastPart) && !allChecked && (
+              <Button onClick={() => check(null)} disabled={!key || (!v.isFull && !sum(parts, 'answered'))}>Check whole test</Button>
+            )}
+            {part != null && !isLastPart && <Button onClick={() => showPart(part + 1)}>Next: Part {part + 2} →</Button>}
+            {v.isFull && allChecked && <Button onClick={v.continueExam}>{v.continueBtnLabel}</Button>}
+          </div>
+        </Card>
+      </div>
     </>
   );
 }
 
-function ScoreBadge({ result }) {
+function PartTab({ label, detail, active, done, onClick }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-      <Mono size={15}>{result.correct} / {result.total} correct</Mono>
-      <Badge tone={clbBandInfo(result.clb)} mono size="md" style={{ padding: '5px 12px' }}>CLB {result.clb}</Badge>
-      <div style={{ fontSize: fontSize.sm, color: color.textMuted }}>Saved to your score tracker.</div>
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      className="ds-focusable"
+      onClick={onClick}
+      style={{
+        display: 'flex', alignItems: 'baseline', gap: 7, padding: '8px 13px', borderRadius: radius.pill, cursor: 'pointer',
+        fontSize: fontSize.sm, fontWeight: fontWeight.bold,
+        border: `1px solid ${active ? color.primary : color.borderStrong}`,
+        background: active ? color.primary : color.surface,
+        color: active ? color.textOnInverse : color.text,
+      }}
+    >
+      {label}
+      {detail && <Mono size={11.5} color={active ? color.textOnInverse : done ? color.success : color.textSecondary}>{detail}</Mono>}
+    </button>
+  );
+}
+
+// One part's questions: a row of letters each, marked once the part is checked.
+function PartSheet({ p, answers, answerKey, onPick }) {
+  const letters = p.options || MOCK_OPTION_LETTERS;
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${letters.length > 4 ? 212 : 180}px, 1fr))`, gap: 8 }}>
+      {Array.from({ length: p.count }, (_, i) => p.first + i).map((n) => {
+        const picked = answers[n];
+        const correctLetter = answerKey ? answerKey[n - 1] : null;
+        const isRight = p.checked && picked === correctLetter;
+        const isWrong = p.checked && !isRight;
+        return (
+          <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 6, border: '1px solid ' + (isRight ? color.success : isWrong ? color.danger : color.border), borderRadius: radius.md, padding: '7px 9px', background: isRight ? tone.success.bg : isWrong ? tone.danger.bg : color.surfaceSubtle }}>
+            <Mono size={12} color={color.textSecondary} style={{ width: 20 }}>{n}.</Mono>
+            {letters.map((L) => (
+              <button
+                key={L}
+                type="button"
+                className="ds-focusable"
+                disabled={p.checked}
+                onClick={() => onPick(n, L)}
+                aria-label={`Question ${n}, answer ${L}`}
+                aria-pressed={picked === L}
+                style={{
+                  width: 26, height: 26, borderRadius: radius.sm, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0,
+                  fontSize: 12, fontWeight: 700, cursor: p.checked ? 'default' : 'pointer', userSelect: 'none',
+                  background: picked === L ? color.primary : color.surface,
+                  color: picked === L ? color.textOnInverse : color.textSecondary,
+                  border: '1px solid ' + (picked === L ? color.primary : color.borderStrong),
+                }}
+              >
+                {L}
+              </button>
+            ))}
+            {isWrong && <Mono size={11.5} color={color.success}>→{correctLetter}</Mono>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ScoreBadge({ label, correct, total, clbFromPercent, style }) {
+  const clb = clbFromPercent(Math.round((correct / total) * 100));
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', ...style }}>
+      <Mono size={15}>{label}: {correct} / {total} correct</Mono>
+      <Badge tone={clbBandInfo(clb)} mono size="md" style={{ padding: '5px 12px' }}>CLB {clb}</Badge>
     </div>
   );
 }

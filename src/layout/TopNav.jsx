@@ -1,4 +1,4 @@
-import { Avatar, Button, Logo, color, fontWeight, layout } from '../design-system/index.js';
+import { Avatar, Button, Logo, Toggle, color, fontWeight, layout } from '../design-system/index.js';
 
 export default function TopNav({ v }) {
   return (
@@ -25,9 +25,7 @@ export default function TopNav({ v }) {
         <Button variant="secondary" size="sm" onClick={() => v.goAnswers()} style={{ fontWeight: fontWeight.medium }}>
           My answers
         </Button>
-        <Button variant="secondary" size="sm" onClick={v.toggleCLBPanel} style={{ fontWeight: fontWeight.medium }}>
-          CLB Scale
-        </Button>
+        <Toggle label="CLB scale" checked={v.showCLBPanel} onChange={v.toggleCLBPanel} />
         <div style={{ width: 1, height: 22, background: color.border }} />
         <button
           className="ds-focusable"

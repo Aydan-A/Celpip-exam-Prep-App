@@ -4,8 +4,9 @@ import { canTranscribe } from '../../lib/recorder.js';
 import VocabSticky from '../vocab/VocabSticky.jsx';
 import ItemFilter from './ItemFilter.jsx';
 import DraftCard from './DraftCard.jsx';
-import { useState } from 'react';
-import { buildSpeakingChatPrompt, chatGptUrl } from '../../lib/chatPrompt.js';
+import Panel from './Panel.jsx';
+import FixAnswer from './FixAnswer.jsx';
+import { buildSpeakingChatPrompt, buildSpeakingFixPrompt } from '../../lib/chatPrompt.js';
 import ScoreSelect from '../answers/ScoreSelect.jsx';
 import RedPenView from '../answers/RedPenView.jsx';
 
@@ -23,34 +24,39 @@ export default function SpeakingItem({ v }) {
     <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
       <div style={{ flex: '999 1 520px', minWidth: 0 }}>
         {v.isPractice && task.filter && <ItemFilter filter={task.filter} active={v.itemFilter} onPick={handlers.pickItemFilter} />}
-        <Card style={{ padding: '20px 22px', marginBottom: 16 }}>
-          {/* Prompt header */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <Eyebrow>{item.image ? 'Picture' : 'Question'} · {task.prepSec}s prep · {task.responseSec}s speak</Eyebrow>
+        <Panel
+          question
+          label={`${item.image ? 'Picture' : 'Question'} · ${task.prepSec}s prep · ${task.responseSec}s speak`}
+          style={{ marginBottom: 16 }}
+          aside={
+            <>
               {task.filter && item[task.filter.key] && <Badge tone="primary">{item[task.filter.key]}</Badge>}
-            </div>
-            {v.isPractice && t.phase === 'idle' && item && (
-              <Button variant="outline" size="sm" onClick={handlers.rerollItem} style={{ padding: '10px 16px' }}>🔀 {item.image ? 'New picture' : 'New question'}</Button>
-            )}
-          </div>
-
+              {v.isPractice && t.phase === 'idle' && (
+                <Button variant="outline" size="sm" onClick={handlers.rerollItem}>🔀 {item.image ? 'New picture' : 'New question'}</Button>
+              )}
+            </>
+          }
+        >
           {item.image && (
-            <img src={item.image} alt="Task picture" style={{ display: 'block', width: '100%', maxWidth: 640, margin: '0 auto 16px', borderRadius: 10, border: `1px solid ${color.border}` }} />
+            <img src={item.image} alt="Task picture" style={{ display: 'block', width: '100%', maxWidth: 640, margin: '0 auto', borderRadius: 10, border: `1px solid ${color.border}` }} />
           )}
-          {item.title && <Heading level="card" style={{ marginBottom: 8 }}>{item.title}</Heading>}
-          {item.prompt && <div style={{ fontSize: 14, lineHeight: 1.7, color: color.textBody, marginBottom: 18 }}>{item.prompt}</div>}
+          {item.title && <Heading level="card" style={{ marginBottom: 8, marginTop: item.image ? 16 : 0 }}>{item.title}</Heading>}
+          {item.prompt && <div style={{ fontSize: fontSize.lg, lineHeight: 1.7, color: color.text, marginTop: item.image && !item.title ? 16 : 0 }}>{item.prompt}</div>}
           {item.options && (
-            <div style={{ margin: '-4px 0 18px', padding: '12px 16px', background: color.primarySoft, borderLeft: `3px solid ${color.primary}`, borderRadius: radius.md }}>
-              <div style={{ fontSize: 14, fontWeight: 700, color: color.text, marginBottom: 6 }}>Choose ONE of the following options:</div>
-              {item.options.map((o, i) => (
-                <div key={i} style={{ fontSize: 14, lineHeight: 1.6, color: color.text }}>
-                  <span style={{ fontWeight: 700 }}>Option {'AB'[i]}: </span>{o}
-                </div>
-              ))}
+            <div style={{ marginTop: 16, paddingTop: 16, borderTop: `1px solid ${color.divider}` }}>
+              <div style={{ fontSize: fontSize.lg, fontWeight: 700, color: color.text, marginBottom: 10 }}>Choose ONE of the following options:</div>
+              <div style={{ display: 'grid', gap: 10 }}>
+                {item.options.map((o, i) => (
+                  <div key={i} style={{ fontSize: fontSize.lg, lineHeight: 1.6, color: color.text, border: `1px solid ${color.borderStrong}`, borderRadius: radius.md, padding: '10px 14px' }}>
+                    <span style={{ fontWeight: 700 }}>Option {'AB'[i]}: </span>{o}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
+        </Panel>
 
+        <Panel label="Your answer" style={{ marginBottom: 16 }}>
           {/* Prep phase (idle + prep both show the notepad) */}
           {(t.phase === 'idle' || t.phase === 'prep') && (
             <>
@@ -112,7 +118,7 @@ export default function SpeakingItem({ v }) {
               )}
             </>
           )}
-        </Card>
+        </Panel>
 
         {v.isPractice && <DraftCard taskId={task.id} />}
 
@@ -140,7 +146,7 @@ function MicStatus({ t }) {
 
 // Recording playback + editable transcript + save.
 function Review({ v }) {
-  const { taskState: t, handlers } = v;
+  const { item, task, taskState: t, handlers } = v;
   const saved = t.savedId && v.savedAnswers.find((a) => a.id === t.savedId);
   const same = (stored, live) => (stored || '') === (live.trim() ? live : '');
   const upToDate = saved && saved.text === t.transcript && same(saved.improved, t.improved) && same(saved.model, t.model) && same(saved.chatFinal, t.chatFinal) && (saved.score || null) === t.score;
@@ -167,7 +173,18 @@ function Review({ v }) {
         <CopyButton text={t.transcript} />
       </div>
 
-      <ChatGptPractice v={v} />
+      <div style={{ border: `1px solid ${color.border}`, borderRadius: radius.md, padding: '14px 16px', marginBottom: 16, background: color.surfaceSubtle }}>
+        <Eyebrow style={{ marginBottom: 10 }}>Better answer</Eyebrow>
+        <FixAnswer
+          original={t.transcript}
+          value={t.chatFinal}
+          onChange={handlers.onChatFinalChange}
+          getPrompt={() => buildSpeakingFixPrompt({ task, item, transcript: t.transcript, origin: window.location.origin })}
+          getPracticePrompt={() => buildSpeakingChatPrompt({ task, item, transcript: t.transcript, origin: window.location.origin })}
+          hint="Opens ChatGPT with this question and your answer. The first button asks for the corrected version straight away; the second coaches you until you write “final”."
+          pasteLabel="Final version from ChatGPT"
+        />
+      </div>
 
       <Eyebrow style={{ marginBottom: 6 }}>Improved answer</Eyebrow>
       <TextArea
@@ -205,53 +222,6 @@ function Review({ v }) {
 }
 
 const countWords = (text) => (text.trim().match(/\S+/g) || []).length;
-
-// Practise with ChatGPT: opens a new chat with the question, the transcript and
-// coaching steps (the prompt is copied too), then the user pastes the final
-// version back here. Red pen shows what changed from what they said.
-function ChatGptPractice({ v }) {
-  const { item, task, taskState: t, handlers } = v;
-  const [opened, setOpened] = useState(false);
-
-  function open() {
-    const prompt = buildSpeakingChatPrompt({ task, item, transcript: t.transcript, origin: window.location.origin });
-    navigator.clipboard?.writeText(prompt)?.catch(() => {});
-    window.open(chatGptUrl(prompt), '_blank', 'noopener');
-    setOpened(true);
-  }
-
-  return (
-    <div style={{ border: `1px solid ${color.border}`, borderRadius: radius.md, padding: '14px 16px', marginBottom: 16, background: color.surfaceSubtle }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-        <div style={{ minWidth: 0, flex: '1 1 240px' }}>
-          <Eyebrow>💬 Practise with ChatGPT</Eyebrow>
-          <div style={{ fontSize: fontSize.sm, color: color.textMuted, marginTop: 4 }}>
-            Opens ChatGPT with this question and your answer. Work on it there, write <b>final</b>, and paste the last version below.
-          </div>
-        </div>
-        <Button size="sm" onClick={open}>Open ChatGPT ↗</Button>
-      </div>
-      {opened && (
-        <div style={{ fontSize: 12, color: color.textMuted, marginTop: 8 }}>
-          The prompt is also copied — if ChatGPT opens empty, paste it with ⌘V / Ctrl+V.
-        </div>
-      )}
-
-      <Eyebrow style={{ margin: '14px 0 6px' }}>Final version from ChatGPT</Eyebrow>
-      <TextArea
-        placeholder="Paste the final version ChatGPT gave you here…"
-        value={t.chatFinal}
-        onChange={handlers.onChatFinalChange}
-        minHeight={120}
-      />
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 8 }}>
-        <div style={{ fontSize: 12, color: color.textMuted }}>{countWords(t.chatFinal)} words</div>
-        <CopyButton text={t.chatFinal} />
-      </div>
-      {t.transcript.trim() && t.chatFinal.trim() && <RedPenView original={t.transcript} improved={t.chatFinal} style={{ marginTop: 12 }} />}
-    </div>
-  );
-}
 
 function Notes({ text, style }) {
   return (

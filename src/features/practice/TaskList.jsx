@@ -4,10 +4,9 @@ import SavedAnswerList from '../answers/SavedAnswerList.jsx';
 import MockResultList from '../answers/MockResultList.jsx';
 
 // One section: scoring criteria + tips, then its parts in exam order.
-// Every part row opens that part on its own. Listening, Reading and Speaking
-// can also be taken as a whole mock (header button): Listening and Reading as
-// a full video mock test, Writing and Speaking as every task back to back
-// under exam timing.
+// Listening and Reading open one video mock test that holds all its parts; a
+// part row opens it at that part. Writing and Speaking rows open that task on
+// its own, and the header button runs every task back to back under exam timing.
 const FULL_MOCK_SECTIONS = ['writing', 'speaking'];
 
 export default function TaskList({ v }) {
@@ -32,7 +31,9 @@ export default function TaskList({ v }) {
           </Button>
         )}
         subtitle={
-          startWhole
+          isVideoSection
+            ? 'One test holds every part. Start from the beginning or jump in at any part, then move between parts without leaving the test.'
+            : startWhole
             ? 'Take the whole section in one go, or pick a single part below to practise it on its own.'
             : 'Pick a part below to practise it on its own.'
         }

@@ -49,9 +49,10 @@ export function Toggle({ checked, onChange, label }) {
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-label={label}
         className="ds-focusable"
         onClick={onChange}
-        style={{ width: 38, height: 22, borderRadius: 11, border: 'none', padding: 0, background: checked ? color.primary : color.borderStrong, position: 'relative', cursor: 'pointer', transition: 'background 120ms ease' }}
+        style={{ flex: 'none', width: 38, height: 22, borderRadius: 11, border: 'none', padding: 0, background: checked ? color.primary : color.borderStrong, position: 'relative', cursor: 'pointer', transition: 'background 120ms ease' }}
       >
         <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#fff', position: 'absolute', top: 2, left: checked ? 18 : 2, boxShadow: 'var(--shadow-knob)', transition: 'left 120ms ease' }} />
       </button>
