@@ -228,7 +228,7 @@ export default function App() {
     const s = stateRef.current;
     if (s.authBusy) return;
     if (!supabase) {
-      setState({ authError: 'Sign-in is not set up yet: the Supabase keys are missing from .env.' });
+      setState({ authError: 'Sign-in is not available right now: the app could not connect to the account server.' });
       return;
     }
     const mode = s.authMode;
