@@ -4,8 +4,16 @@ import { SECTION_LIST } from '../../data/index.js';
 
 const tasks = new Map(SECTION_LIST.flatMap((sec) => sec.tasks.map((t) => [t.id, { sec, task: t }])));
 
+// Video mock tests by id, for notes taken on a Reading test.
+const mocks = new Map(SECTION_LIST.flatMap((sec) => (sec.videoMocks || []).map((m) => [m.id, { sec, mock: m }])));
+
 // The question a note belongs to: a label and the question text (or picture).
 function questionOf(w) {
+  const onMock = w.itemId && mocks.get(w.itemId);
+  if (onMock) {
+    const part = onMock.sec.mockParts[onMock.sec.tasks.findIndex((t) => t.id === w.taskId)];
+    return { label: [onMock.sec.name, onMock.mock.label, part ? part.name : 'Whole test'].join(' · ') };
+  }
   const found = w.taskId && tasks.get(w.taskId);
   if (!found) return { label: 'General notes' };
   const { sec, task } = found;
@@ -60,7 +68,7 @@ export default function VocabCard({ vocab, onAdd, onDelete, style }) {
 
       {vocab.length === 0 ? (
         <div style={{ fontSize: fontSize.sm, color: color.textSecondary }}>
-          No notes yet. Add them on the yellow sticky note while you practise a speaking question — they're saved under that question here.
+          No notes yet. Add them on the yellow sticky note while you practise a Speaking question or a Reading test — they're saved under that question or part here.
         </div>
       ) : shown.length === 0 ? (
         <div style={{ fontSize: fontSize.sm, color: color.textSecondary }}>No notes match “{query}”.</div>

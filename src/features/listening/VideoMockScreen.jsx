@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { MOCK_OPTION_LETTERS } from '../../data/index.js';
 import { clbBandInfo } from '../../lib/clb.js';
+import VocabSticky from '../vocab/VocabSticky.jsx';
 import ExamBar from '../exam/ExamBar.jsx';
 import { Alert, BackLink, Badge, Button, Card, Eyebrow, Heading, Mono, PageHeader, Select, color, fontSize, fontWeight, layout, radius, tone } from '../../design-system/index.js';
 
@@ -19,6 +20,14 @@ export default function VideoMockScreen({ v }) {
   const key = v.mockKey;
   const parts = v.mockGrades;
   const sheetRef = useRef(null);
+  // Reading notes belong to this test: a part tab shows that part's notes, All
+  // parts shows every note of the test, tagged with its part.
+  const testNotes = v.vocab.filter((w) => w.itemId === item.id);
+  const notes = part == null ? testNotes : testNotes.filter((w) => w.taskId === sec.tasks[part].id);
+  const partTag = (w) => {
+    const i = sec.tasks.findIndex((t) => t.id === w.taskId);
+    return i < 0 ? 'Whole test' : `Part ${i + 1}`;
+  };
 
   const shown = part == null ? parts : [parts[part]];
   const sum = (list, field) => list.reduce((n, p) => n + p[field], 0);
@@ -75,8 +84,8 @@ export default function VideoMockScreen({ v }) {
         />
       </div>
 
-      <div ref={sheetRef} style={{ scrollMarginTop: layout.navHeight + (v.isFull ? 96 : 12) }}>
-        <Card style={{ padding: '20px 22px', marginBottom: 18 }}>
+      <div ref={sheetRef} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 20, scrollMarginTop: layout.navHeight + (v.isFull ? 96 : 12) }}>
+        <Card style={{ flex: '3 1 420px', minWidth: 0, padding: '20px 22px', marginBottom: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 12 }}>
             <Heading level="section">Answer sheet</Heading>
             <Mono size="sm" color={color.textMuted} style={{ fontWeight: 400 }}>{sum(parts, 'answered')} / {sum(parts, 'count')} answered</Mono>
@@ -133,6 +142,17 @@ export default function VideoMockScreen({ v }) {
             {v.isFull && allChecked && <Button onClick={v.continueExam}>{v.continueBtnLabel}</Button>}
           </div>
         </Card>
+        {isReading && (
+          <VocabSticky
+            key={`${item.id}-${part}`}
+            title={part == null ? 'Test notes' : `Part ${part + 1} notes`}
+            vocab={notes}
+            labelOf={part == null ? partTag : undefined}
+            onAdd={v.addVocab}
+            onDelete={v.deleteVocab}
+            style={{ top: layout.navHeight + (v.isFull ? 96 : 16), marginBottom: 18 }}
+          />
+        )}
       </div>
     </>
   );

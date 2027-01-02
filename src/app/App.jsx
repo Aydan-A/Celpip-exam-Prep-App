@@ -647,15 +647,21 @@ export default function App() {
   }
   // ---------- VOCABULARY ----------
   // Add a note to the collection. On a task it belongs to the current
-  // question (so each question keeps its own notes); from the profile it has
+  // question (so each question keeps its own notes), on a video mock to that
+  // test and the part on screen (no part = whole test); from the profile it has
   // no question. The same note twice on one question is skipped.
   function addVocab(word) {
     const text = word.trim();
     if (!text) return;
     setState((s) => {
       const task = s.view === 'task' && s.activeTaskIndex != null ? getTask(s.activeSection, s.activeTaskIndex) : null;
-      const taskId = task ? task.id : undefined;
-      const itemId = task && task.bank[s.itemIndex] ? task.bank[s.itemIndex].id : undefined;
+      let taskId = task ? task.id : undefined;
+      let itemId = task && task.bank[s.itemIndex] ? task.bank[s.itemIndex].id : undefined;
+      if (s.view === 'videoMock' && s.mock) {
+        const sec = SECTIONS[s.mock.section];
+        taskId = s.mock.part == null ? undefined : sec.tasks[s.mock.part].id;
+        itemId = sec.videoMocks[s.mock.index].id;
+      }
       if (s.vocab.some((w) => w.taskId === taskId && w.itemId === itemId && w.word.toLowerCase() === text.toLowerCase())) return null;
       const entry = { id: `voc-${Date.now()}`, word: text, taskId, itemId, date: new Date().toISOString() };
       const vocab = [entry, ...s.vocab];
