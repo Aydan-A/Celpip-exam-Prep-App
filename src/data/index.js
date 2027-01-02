@@ -11,6 +11,9 @@ listening.videoMocks = VIDEO_MOCKS;
 listening.mockParts = LISTENING_MOCK_PARTS;
 reading.videoMocks = READING_VIDEO_MOCKS;
 reading.mockParts = READING_MOCK_PARTS;
+// Show question numbers from 1 in every part. Display only: answers and keys
+// are always stored by the question's number in the whole test.
+reading.numberPerPart = true;
 
 export const SECTIONS = { listening, reading, writing, speaking };
 export { VIDEO_MOCKS, LISTENING_MOCK_PARTS, MOCK_OPTION_LETTERS, parseAnswerKey } from './videoMocks.js';

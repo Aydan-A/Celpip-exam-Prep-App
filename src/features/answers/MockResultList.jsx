@@ -1,5 +1,5 @@
 import { Badge, Button, Card, List, color, font, fontSize, fontWeight } from '../../design-system/index.js';
-import { parseAnswerKey } from '../../data/index.js';
+import { mockPartStart, parseAnswerKey } from '../../data/index.js';
 import { clbBandInfo } from '../../lib/clb.js';
 
 // Listening / Reading results (latest attempt of each mock test or part),
@@ -33,7 +33,7 @@ export default function MockResultList({ section, scores, onDelete }) {
           </summary>
 
           {row.key && row.r.answers ? (
-            <AnswerSheet first={row.r.first || 1} total={row.r.total} answers={row.r.answers} answerKey={row.key} />
+            <AnswerSheet section={section} first={row.r.first || 1} total={row.r.total} answers={row.r.answers} answerKey={row.key} />
           ) : (
             <div style={{ fontSize: fontSize.sm, color: color.textMuted, margin: '10px 0' }}>The answer sheet wasn't kept for this older result.</div>
           )}
@@ -61,8 +61,24 @@ function describe(section, scoreId, r) {
   return { title: mock.label, part, key: parseAnswerKey(mock.answers) };
 }
 
-function AnswerSheet({ first, total, answers, answerKey }) {
+// Sections numbered per part get one block per part, each counting from 1.
+function AnswerSheet({ section, first, total, answers, answerKey }) {
   const nums = Array.from({ length: total }, (_, i) => first + i);
+  if (!section.numberPerPart) return <AnswerGrid nums={nums} offset={0} answers={answers} answerKey={answerKey} />;
+  return section.mockParts.map((p, i) => {
+    const start = mockPartStart(section.mockParts, i);
+    const partNums = nums.filter((n) => n >= start && n < start + p.count);
+    if (!partNums.length) return null;
+    return (
+      <div key={p.name} style={{ marginTop: 12 }}>
+        {partNums.length < nums.length && <div style={{ fontSize: fontSize.sm, fontWeight: fontWeight.bold, color: color.textSecondary }}>{p.name}</div>}
+        <AnswerGrid nums={partNums} offset={start - 1} answers={answers} answerKey={answerKey} />
+      </div>
+    );
+  });
+}
+
+function AnswerGrid({ nums, offset, answers, answerKey }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))', gap: 6, margin: '12px 0 4px' }}>
       {nums.map((n) => {
@@ -71,7 +87,7 @@ function AnswerSheet({ first, total, answers, answerKey }) {
         const ok = mine === right;
         return (
           <div key={n} style={{ fontFamily: font.mono, fontSize: fontSize.sm, padding: '5px 8px', borderRadius: 6, background: ok ? color.successSoft : color.dangerSoft, color: ok ? color.success : color.danger }}>
-            Q{n} {mine || '—'}{ok ? ' ✓' : ` → ${right}`}
+            Q{n - offset} {mine || '—'}{ok ? ' ✓' : ` → ${right}`}
           </div>
         );
       })}

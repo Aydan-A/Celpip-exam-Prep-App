@@ -99,7 +99,7 @@ export default function VideoMockScreen({ v }) {
           {shown.map((p) => (
             <div key={p.name}>
               <Eyebrow color={color.primary} style={{ margin: '18px 0 8px' }}>{p.name}</Eyebrow>
-              <PartSheet p={p} answers={answers} answerKey={key} onPick={v.setMockAnswer} />
+              <PartSheet p={p} offset={sec.numberPerPart ? p.first - 1 : 0} answers={answers} answerKey={key} onPick={v.setMockAnswer} />
             </div>
           ))}
 
@@ -161,7 +161,8 @@ function PartTab({ label, detail, active, done, onClick }) {
 }
 
 // One part's questions: a row of letters each, marked once the part is checked.
-function PartSheet({ p, answers, answerKey, onPick }) {
+// `offset` is taken off the number shown, so a part can count from 1.
+function PartSheet({ p, offset, answers, answerKey, onPick }) {
   const letters = p.options || MOCK_OPTION_LETTERS;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${letters.length > 4 ? 212 : 180}px, 1fr))`, gap: 8 }}>
@@ -172,7 +173,7 @@ function PartSheet({ p, answers, answerKey, onPick }) {
         const isWrong = p.checked && !isRight;
         return (
           <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 6, border: '1px solid ' + (isRight ? color.success : isWrong ? color.danger : color.border), borderRadius: radius.md, padding: '7px 9px', background: isRight ? tone.success.bg : isWrong ? tone.danger.bg : color.surfaceSubtle }}>
-            <Mono size={12} color={color.textSecondary} style={{ width: 20 }}>{n}.</Mono>
+            <Mono size={12} color={color.textSecondary} style={{ width: 20 }}>{n - offset}.</Mono>
             {letters.map((L) => (
               <button
                 key={L}
@@ -180,7 +181,7 @@ function PartSheet({ p, answers, answerKey, onPick }) {
                 className="ds-focusable"
                 disabled={p.checked}
                 onClick={() => onPick(n, L)}
-                aria-label={`Question ${n}, answer ${L}`}
+                aria-label={`${p.name}, question ${n - offset}, answer ${L}`}
                 aria-pressed={picked === L}
                 style={{
                   width: 26, height: 26, borderRadius: radius.sm, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0,
