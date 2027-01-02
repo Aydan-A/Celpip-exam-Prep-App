@@ -95,6 +95,26 @@ function initialState() {
   };
 }
 
+// Guest mode: stands in for the email in the local storage keys. The flag keeps
+// a guest signed in after a page reload.
+const GUEST = 'guest';
+const GUEST_KEY = 'celpip_guest_mode';
+function isGuest() {
+  try {
+    return localStorage.getItem(GUEST_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberGuest(on) {
+  try {
+    if (on) localStorage.setItem(GUEST_KEY, '1');
+    else localStorage.removeItem(GUEST_KEY);
+  } catch {
+    /* storage blocked — guest mode lasts for this visit only */
+  }
+}
+
 // The CLB scale switch is remembered per browser.
 const CLB_SWITCH_KEY = 'celpip_clb_scale';
 function readCLBSwitch() {
@@ -145,6 +165,7 @@ export default function App() {
       supabase.auth.getSession().then(({ data }) => {
         if (recovering) setState({ screen: 'auth', authMode: 'newPassword' });
         else if (data.session) enterApp(data.session.user);
+        else if (isGuest()) enterGuest();
         else setState({ screen: 'auth' });
       });
       subscription = supabase.auth.onAuthStateChange((event) => {
@@ -222,6 +243,7 @@ export default function App() {
   // up, if it only exists in this browser so far), then open the app.
   async function enterApp(user) {
     const email = user.email.toLowerCase();
+    rememberGuest(false);
     setState({ screen: 'loading' });
     try {
       await syncFromCloud(user.id, email);
@@ -233,6 +255,13 @@ export default function App() {
     const answers = loadAnswers(email);
     syncAudio(user.id, answers.map((a) => a.id)).catch(() => {});
     setState({ screen: 'app', user: withProfile(email), scores: loadScores(email), answers, vocab: loadVocab(email), exams: loadExams(email), authPassword: '', authError: '', authInfo: '', authBusy: false });
+  }
+  // Use the app without an account: everything is kept in this browser under
+  // the "guest" key and nothing is sent to the cloud.
+  function enterGuest() {
+    rememberGuest(true);
+    const user = withProfile(GUEST);
+    setState({ screen: 'app', user: { ...user, name: user.name || 'Guest' }, scores: loadScores(GUEST), answers: loadAnswers(GUEST), vocab: loadVocab(GUEST), exams: loadExams(GUEST), authPassword: '', authError: '', authInfo: '' });
   }
   async function submitAuth() {
     const s = stateRef.current;
@@ -310,6 +339,7 @@ export default function App() {
     setState({ user: { ...s.user, ...profile } });
   }
   async function signOut() {
+    rememberGuest(false);
     stopCloud();
     stopAudioSync();
     setState({ ...initialState(), screen: 'auth' });
@@ -812,6 +842,7 @@ export default function App() {
           authInfo: s.authInfo,
           authBusy: s.authBusy,
           submitAuth,
+          enterGuest,
         }}
       />
     );

@@ -69,8 +69,14 @@ export default function AuthScreen({ v }) {
             {v.authBusy ? 'Please wait…' : SUBMIT_LABEL[mode]}
           </Button>
         </form>
+        {(mode === 'signin' || mode === 'signup') && (
+          <div style={{ marginTop: 18, paddingTop: 18, borderTop: `1px solid ${color.divider}`, textAlign: 'center' }}>
+            <Button variant="outline" block onClick={v.enterGuest} disabled={v.authBusy}>Continue as guest</Button>
+            <Text size="sm" style={{ marginTop: 8 }}>No account needed. Your answers stay in this browser only.</Text>
+          </div>
+        )}
         {mode === 'forgot' && (
-          <div style={{ marginTop: 18, textAlign: 'center' }}>
+          <div style={{ marginTop: 18,textAlign: 'center' }}>
             <button type="button" style={linkStyle} onClick={() => v.setAuthMode('signin')}>Back to sign in</button>
           </div>
         )}
